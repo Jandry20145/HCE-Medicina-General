@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alertasSignos, calcularEdad, calcularImc, cedulaValida, clasificarImc, signosParaApi } from './clinica';
+import { alertasSignos, autocompletarCedula, calcularEdad, calcularImc, cedulaValida, clasificarImc, digitoVerificador, estadoCedula, signosParaApi } from './clinica';
 
 describe('calcularEdad', () => {
   const hoy = new Date(2026, 10, 23); // 23 nov 2026
@@ -56,5 +56,44 @@ describe('cedulaValida', () => {
     expect(cedulaValida('1710034066')).toBe(false);
     expect(cedulaValida('2510034065')).toBe(false);
     expect(cedulaValida('12345')).toBe(false);
+  });
+});
+
+describe('digitoVerificador', () => {
+  it('calcula el décimo dígito', () => {
+    expect(digitoVerificador('171003406')).toBe(5);
+    expect(digitoVerificador('010203040')).toBe(0);
+  });
+  it('null si el inicio no es válido', () => {
+    expect(digitoVerificador('251003406')).toBeNull();
+    expect(digitoVerificador('017003406')).toBeNull();
+    expect(digitoVerificador('1234')).toBeNull();
+  });
+});
+
+describe('autocompletarCedula', () => {
+  it('completa al escribir el noveno dígito', () => {
+    expect(autocompletarCedula('171003406', '17100340')).toBe('1710034065');
+  });
+  it('no vuelve a completar al borrar', () => {
+    expect(autocompletarCedula('171003406', '1710034065')).toBe('171003406');
+  });
+  it('al pegar 9 dígitos también completa; quita letras y corta en 10', () => {
+    expect(autocompletarCedula('171-003-406', '')).toBe('1710034065');
+    expect(autocompletarCedula('17100340659', '')).toBe('1710034065');
+  });
+  it('no completa si la provincia no existe', () => {
+    expect(autocompletarCedula('251003406', '25100340')).toBe('251003406');
+  });
+});
+
+describe('estadoCedula', () => {
+  it('avisa en vivo', () => {
+    expect(estadoCedula('')).toBeNull();
+    expect(estadoCedula('25').nivel).toBe('error');
+    expect(estadoCedula('017').nivel).toBe('error');
+    expect(estadoCedula('1710').nivel).toBe('info');
+    expect(estadoCedula('1710034065').nivel).toBe('ok');
+    expect(estadoCedula('1710034066').texto).toContain('debería ser 5');
   });
 });

@@ -82,16 +82,54 @@ export function signosParaApi(s) {
 /** Cédula ecuatoriana de persona natural (módulo 10). Igual que CedulaEcuatoriana.java. */
 export function cedulaValida(cedula) {
   if (!/^\d{10}$/.test(cedula || '')) return false;
-  const provincia = Number(cedula.slice(0, 2));
-  if ((provincia < 1 || provincia > 24) && provincia !== 30) return false;
-  if (Number(cedula[2]) >= 6) return false;
+  return digitoVerificador(cedula.slice(0, 9)) === Number(cedula[9]);
+}
+
+/** Problema con el inicio de una cédula (provincia o tercer dígito), o null si es correcto hasta ahí. */
+function errorPrefijoCedula(digitos) {
+  if (digitos.length >= 2) {
+    const provincia = Number(digitos.slice(0, 2));
+    if ((provincia < 1 || provincia > 24) && provincia !== 30) return `El código de provincia ${digitos.slice(0, 2)} no existe (01-24 o 30).`;
+  }
+  if (digitos.length >= 3 && Number(digitos[2]) >= 6) return 'El tercer dígito de una cédula de persona natural va de 0 a 5.';
+  return null;
+}
+
+/** Dígito verificador (módulo 10) para los 9 primeros dígitos, o null si el inicio no es válido. */
+export function digitoVerificador(nueve) {
+  if (!/^\d{9}$/.test(nueve || '') || errorPrefijoCedula(nueve)) return null;
   let suma = 0;
   for (let i = 0; i < 9; i++) {
-    let d = Number(cedula[i]);
+    let d = Number(nueve[i]);
     if (i % 2 === 0) { d *= 2; if (d > 9) d -= 9; }
     suma += d;
   }
-  return (10 - (suma % 10)) % 10 === Number(cedula[9]);
+  return (10 - (suma % 10)) % 10;
+}
+
+/**
+ * Normaliza lo escrito en el campo cédula: deja solo dígitos (máx. 10) y, cuando el usuario
+ * acaba de escribir el noveno dígito, añade el verificador. Al borrar no se vuelve a completar.
+ */
+export function autocompletarCedula(nuevo, anterior = '') {
+  const digitos = String(nuevo || '').replace(/\D/g, '').slice(0, 10);
+  if (digitos.length === 9 && String(anterior).length < 9) {
+    const dv = digitoVerificador(digitos);
+    if (dv != null) return digitos + dv;
+  }
+  return digitos;
+}
+
+/** Aviso en vivo para el campo cédula: { nivel: 'ok' | 'error' | 'info', texto } o null si está vacío. */
+export function estadoCedula(cedula) {
+  const c = cedula || '';
+  if (!c) return null;
+  const error = errorPrefijoCedula(c);
+  if (error) return { nivel: 'error', texto: error };
+  if (c.length < 9) return { nivel: 'info', texto: `Faltan ${9 - c.length} dígito(s); el verificador se completa solo.` };
+  if (c.length === 9) return { nivel: 'info', texto: 'Falta el dígito verificador.' };
+  if (cedulaValida(c)) return { nivel: 'ok', texto: 'Cédula válida.' };
+  return { nivel: 'error', texto: `Dígito verificador incorrecto: debería ser ${digitoVerificador(c.slice(0, 9))}.` };
 }
 
 /** Formulario de signos vitales vacío. */

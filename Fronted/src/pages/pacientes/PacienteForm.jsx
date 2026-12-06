@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../services/api';
 import { Campo, Encabezado, Mensaje } from '../../components/ui';
-import { cedulaValida } from '../../utils/clinica';
+import { autocompletarCedula, cedulaValida, estadoCedula } from '../../utils/clinica';
+
+const COLOR_CEDULA = { ok: 'var(--ok)', error: 'var(--critico)', info: undefined };
 
 const VACIO = {
   cedulaIdentidad: '', nombresCompletos: '', apellidosCompletos: '', fechaNacimiento: '', sexo: 'Femenino',
@@ -26,7 +28,8 @@ export function PacienteForm() {
     }).catch((e) => setEstado({ tipo: 'error', texto: e.message }));
   }, [id]);
 
-  const set = (k) => (e) => setForm({ ...form, [k]: k === 'cedulaIdentidad' ? e.target.value.replace(/\D/g, '').slice(0, 10) : e.target.value });
+  const set = (k) => (e) => setForm({ ...form, [k]: k === 'cedulaIdentidad' ? autocompletarCedula(e.target.value, form.cedulaIdentidad) : e.target.value });
+  const avisoCedula = estadoCedula(form.cedulaIdentidad);
 
   const guardar = async (e) => {
     e.preventDefault();
@@ -52,7 +55,10 @@ export function PacienteForm() {
       <Mensaje estado={estado} />
       <form onSubmit={guardar} className="tarjeta grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl aparece">
         <p className="etiqueta md:col-span-2">Identificación</p>
-        <Campo etiqueta="Cédula *"><input className="input num" required inputMode="numeric" value={form.cedulaIdentidad} onChange={set('cedulaIdentidad')} /></Campo>
+        <Campo etiqueta="Cédula *" ayuda={avisoCedula && <span style={{ color: COLOR_CEDULA[avisoCedula.nivel] }} aria-live="polite">{avisoCedula.texto}</span>}>
+          <input className="input num" required inputMode="numeric" maxLength={10} placeholder="9 dígitos y se completa el verificador"
+            aria-invalid={avisoCedula?.nivel === 'error'} value={form.cedulaIdentidad} onChange={set('cedulaIdentidad')} />
+        </Campo>
         <Campo etiqueta="Fecha de nacimiento *"><input type="date" className="input" required max={new Date().toISOString().slice(0, 10)} value={form.fechaNacimiento} onChange={set('fechaNacimiento')} /></Campo>
         <Campo etiqueta="Nombres *"><input className="input" required maxLength={100} value={form.nombresCompletos} onChange={set('nombresCompletos')} /></Campo>
         <Campo etiqueta="Apellidos *"><input className="input" required maxLength={100} value={form.apellidosCompletos} onChange={set('apellidosCompletos')} /></Campo>
