@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alertasSignos, autocompletarCedula, calcularEdad, calcularImc, cedulaValida, clasificarImc, digitoVerificador, estadoCedula, ordenarPacientes, signosParaApi } from './clinica';
+import { alertasSignos, autocompletarCedula, calcularEdad, calcularImc, cedulaValida, clasificarImc, digitoVerificador, estadoCedula, filtrarCitas, ordenarPacientes, signosParaApi } from './clinica';
 
 describe('calcularEdad', () => {
   const hoy = new Date(2026, 10, 23); // 23 nov 2026
@@ -109,6 +109,31 @@ describe('ordenarPacientes', () => {
   it('reciente primero y no modifica la lista original', () => {
     expect(ids(ordenarPacientes(ps, 'reciente'))).toEqual([3, 2, 1]);
     expect(ids(ps)).toEqual([1, 2, 3]);
+  });
+});
+
+describe('filtrarCitas', () => {
+  const citas = [
+    { idCita: 1, fechaHora: '2026-12-05T10:00:00', estado: 'Programada', motivo: 'Control', paciente: { nombresCompletos: 'Zoila', apellidosCompletos: 'Álvarez', cedulaIdentidad: '0102030400' } },
+    { idCita: 2, fechaHora: '2026-12-05T08:00:00', estado: 'Atendida', llegadaEn: '2026-12-05T07:55:00', motivo: 'Fiebre', paciente: { nombresCompletos: 'Bruno', apellidosCompletos: 'Zambrano', cedulaIdentidad: '1710034065' } },
+    { idCita: 3, fechaHora: '2026-12-05T09:00:00', estado: 'EnEspera', llegadaEn: '2026-12-05T08:50:00', motivo: 'Dolor lumbar', paciente: { nombresCompletos: 'Ana', apellidosCompletos: 'Cevallos', cedulaIdentidad: '0912345678' } },
+  ];
+  const ids = (l) => l.map((c) => c.idCita);
+  it('por defecto ordena por hora', () => {
+    expect(ids(filtrarCitas(citas))).toEqual([2, 3, 1]);
+    expect(ids(filtrarCitas(citas, { direccion: 'desc' }))).toEqual([1, 3, 2]);
+  });
+  it('ordena por estado del flujo, apellido, nombre y llegada (sin llegada al final)', () => {
+    expect(ids(filtrarCitas(citas, { orden: 'estado' }))).toEqual([3, 1, 2]);
+    expect(ids(filtrarCitas(citas, { orden: 'apellido' }))).toEqual([1, 3, 2]);
+    expect(ids(filtrarCitas(citas, { orden: 'nombre' }))).toEqual([3, 2, 1]);
+    expect(ids(filtrarCitas(citas, { orden: 'llegada' }))).toEqual([2, 3, 1]);
+  });
+  it('filtra por estados y por texto en nombre, cédula o motivo', () => {
+    expect(ids(filtrarCitas(citas, { estados: ['EnEspera', 'Programada'] }))).toEqual([3, 1]);
+    expect(ids(filtrarCitas(citas, { texto: 'lumbar' }))).toEqual([3]);
+    expect(ids(filtrarCitas(citas, { texto: '1710' }))).toEqual([2]);
+    expect(ids(filtrarCitas(citas, { texto: 'zambrano', estados: ['Programada'] }))).toEqual([]);
   });
 });
 

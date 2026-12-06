@@ -173,5 +173,63 @@ export function ordenarPacientes(pacientes, criterio = 'apellido', direccion = '
   });
 }
 
+/** Estados de una cita en el orden del flujo de atención, con su nombre visible. */
+export const ESTADOS_CITA = [
+  { valor: 'EnEspera', etiqueta: 'En espera' },
+  { valor: 'EnAtencion', etiqueta: 'En atención' },
+  { valor: 'Confirmada', etiqueta: 'Confirmada' },
+  { valor: 'Programada', etiqueta: 'Programada' },
+  { valor: 'Atendida', etiqueta: 'Atendida' },
+  { valor: 'NoAsistio', etiqueta: 'No asistió' },
+  { valor: 'Cancelada', etiqueta: 'Cancelada' },
+];
+
+/** Criterios para ordenar la agenda del día. */
+export const ORDEN_CITAS = {
+  hora: 'Hora',
+  estado: 'Estado (flujo de atención)',
+  apellido: 'Apellidos del paciente',
+  nombre: 'Nombres del paciente',
+  llegada: 'Hora de llegada',
+};
+
+/**
+ * Filtra las citas por texto (nombre, apellido, cédula, HC o motivo) y por estados
+ * (lista vacía = todos), y las ordena. Las que no tienen el dato del criterio van al final;
+ * a igualdad se desempata por hora.
+ */
+export function filtrarCitas(citas, { texto = '', estados = [], orden = 'hora', direccion = 'asc' } = {}) {
+  const t = texto.trim().toLowerCase();
+  const rango = Object.fromEntries(ESTADOS_CITA.map((e, i) => [e.valor, i]));
+  const signo = direccion === 'desc' ? -1 : 1;
+  const valor = (c, criterio) => {
+    const p = c.paciente || {};
+    switch (criterio) {
+      case 'estado': return rango[c.estado] ?? ESTADOS_CITA.length;
+      case 'apellido': return `${p.apellidosCompletos || ''} ${p.nombresCompletos || ''}`.trim() || null;
+      case 'nombre': return `${p.nombresCompletos || ''} ${p.apellidosCompletos || ''}`.trim() || null;
+      case 'llegada': return c.llegadaEn || null;
+      default: return c.fechaHora || null;
+    }
+  };
+  const comparar = (a, b, criterio) => {
+    const va = valor(a, criterio);
+    const vb = valor(b, criterio);
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    return (typeof va === 'number' ? va - vb : comparadorTexto.compare(String(va), String(vb))) * signo;
+  };
+  return (citas || [])
+    .filter((c) => !estados.length || estados.includes(c.estado))
+    .filter((c) => {
+      if (!t) return true;
+      const p = c.paciente || {};
+      return [p.nombresCompletos, p.apellidosCompletos, p.cedulaIdentidad, p.numeroHistoriaClinica, c.motivo]
+        .some((v) => v && String(v).toLowerCase().includes(t));
+    })
+    .sort((a, b) => comparar(a, b, orden) || (orden === 'hora' ? 0 : comparar(a, b, 'hora') * signo));
+}
+
 /** Formulario de signos vitales vacío. */
 export const SIGNOS_VACIOS = { presionArterial: '', pulso: '', frecuenciaRespiratoria: '', temperatura: '', saturacionOxigeno: '', pesoKg: '', tallaCm: '', grupoSanguineo: '' };
