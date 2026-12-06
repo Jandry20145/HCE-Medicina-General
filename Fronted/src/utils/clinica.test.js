@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alertasSignos, autocompletarCedula, calcularEdad, calcularImc, cedulaValida, clasificarImc, digitoVerificador, estadoCedula, signosParaApi } from './clinica';
+import { alertasSignos, autocompletarCedula, calcularEdad, calcularImc, cedulaValida, clasificarImc, digitoVerificador, estadoCedula, ordenarPacientes, signosParaApi } from './clinica';
 
 describe('calcularEdad', () => {
   const hoy = new Date(2026, 10, 23); // 23 nov 2026
@@ -84,6 +84,31 @@ describe('autocompletarCedula', () => {
   });
   it('no completa si la provincia no existe', () => {
     expect(autocompletarCedula('251003406', '25100340')).toBe('251003406');
+  });
+});
+
+describe('ordenarPacientes', () => {
+  const ps = [
+    { idPaciente: 1, numeroHistoriaClinica: 'HC-00010', nombresCompletos: 'Óscar', apellidosCompletos: 'Zambrano', cedulaIdentidad: '0102030400', fechaNacimiento: '1980-01-01', sexo: 'Masculino' },
+    { idPaciente: 2, numeroHistoriaClinica: 'HC-00002', nombresCompletos: 'ana', apellidosCompletos: 'Álvarez', cedulaIdentidad: '1710034065', fechaNacimiento: '2000-05-05', sexo: 'Femenino' },
+    { idPaciente: 3, numeroHistoriaClinica: 'HC-00009', nombresCompletos: 'Bruno', apellidosCompletos: 'Cevallos', cedulaIdentidad: '0912345678', fechaNacimiento: null, sexo: 'Masculino' },
+  ];
+  const ids = (l) => l.map((p) => p.idPaciente);
+  it('apellido y nombre ignoran tildes y mayúsculas', () => {
+    expect(ids(ordenarPacientes(ps, 'apellido'))).toEqual([2, 3, 1]);
+    expect(ids(ordenarPacientes(ps, 'nombre'))).toEqual([2, 3, 1]);
+    expect(ids(ordenarPacientes(ps, 'apellido', 'desc'))).toEqual([1, 3, 2]);
+  });
+  it('HC en orden numérico', () => {
+    expect(ids(ordenarPacientes(ps, 'hc'))).toEqual([2, 3, 1]);
+  });
+  it('edad: más joven primero y sin fecha al final, también en descendente', () => {
+    expect(ids(ordenarPacientes(ps, 'edad'))).toEqual([2, 1, 3]);
+    expect(ids(ordenarPacientes(ps, 'edad', 'desc'))).toEqual([1, 2, 3]);
+  });
+  it('reciente primero y no modifica la lista original', () => {
+    expect(ids(ordenarPacientes(ps, 'reciente'))).toEqual([3, 2, 1]);
+    expect(ids(ps)).toEqual([1, 2, 3]);
   });
 });
 

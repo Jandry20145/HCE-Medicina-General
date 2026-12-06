@@ -132,5 +132,46 @@ export function estadoCedula(cedula) {
   return { nivel: 'error', texto: `Dígito verificador incorrecto: debería ser ${digitoVerificador(c.slice(0, 9))}.` };
 }
 
+/** Criterios para ordenar la lista de pacientes. */
+export const ORDEN_PACIENTES = {
+  apellido: { etiqueta: 'Apellidos (A-Z)', claves: ['apellidosCompletos', 'nombresCompletos'] },
+  nombre: { etiqueta: 'Nombres (A-Z)', claves: ['nombresCompletos', 'apellidosCompletos'] },
+  hc: { etiqueta: 'N.º de historia clínica', claves: ['numeroHistoriaClinica'] },
+  cedula: { etiqueta: 'Cédula', claves: ['cedulaIdentidad'] },
+  edad: { etiqueta: 'Edad', claves: ['edad'] },
+  sexo: { etiqueta: 'Sexo', claves: ['sexo', 'apellidosCompletos'] },
+  reciente: { etiqueta: 'Registro más reciente', claves: ['idPaciente'] },
+};
+
+const comparadorTexto = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
+
+/**
+ * Devuelve una copia ordenada de los pacientes. Texto en orden alfabético español (ignora tildes
+ * y mayúsculas; "HC-00010" va después de "HC-00009"). Edad ascendente = más joven primero.
+ * "reciente" ascendente = el último registrado primero. Los valores vacíos van siempre al final.
+ */
+export function ordenarPacientes(pacientes, criterio = 'apellido', direccion = 'asc') {
+  const def = ORDEN_PACIENTES[criterio] || ORDEN_PACIENTES.apellido;
+  const signo = direccion === 'desc' ? -1 : 1;
+  const valor = (p, clave) => {
+    if (clave === 'edad') return p.fechaNacimiento ? -Date.parse(p.fechaNacimiento) : null;
+    if (clave === 'idPaciente') return p.idPaciente == null ? null : -p.idPaciente;
+    const v = p[clave];
+    return v == null || v === '' ? null : v;
+  };
+  return [...(pacientes || [])].sort((a, b) => {
+    for (const clave of def.claves) {
+      const va = valor(a, clave);
+      const vb = valor(b, clave);
+      if (va == null && vb == null) continue;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      const r = typeof va === 'number' ? va - vb : comparadorTexto.compare(String(va), String(vb));
+      if (r !== 0) return r * signo;
+    }
+    return 0;
+  });
+}
+
 /** Formulario de signos vitales vacío. */
 export const SIGNOS_VACIOS = { presionArterial: '', pulso: '', frecuenciaRespiratoria: '', temperatura: '', saturacionOxigeno: '', pesoKg: '', tallaCm: '', grupoSanguineo: '' };
