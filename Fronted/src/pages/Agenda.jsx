@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import { api } from '../services/api';
 import { Campo, Encabezado, Estado, Mensaje, Seccion, Vacio } from '../components/ui';
 import { hora } from '../utils/formato';
@@ -67,18 +68,18 @@ export function Agenda() {
 
   return (
     <>
-      <Encabezado indice="Agenda" titulo={largo(dia)}
-        subtitulo={config ? `Atención de ${config.horaApertura.slice(0, 5)} a ${config.horaCierre.slice(0, 5)} · citas de ${config.duracionCitaMin} min` : null}>
-        <button className="btn" onClick={() => setDia(mover(dia, -1))} aria-label="Día anterior">←</button>
+      <Encabezado titulo={largo(dia)}
+        subtitulo={config ? `Atención de ${config.horaApertura.slice(0, 5)} a ${config.horaCierre.slice(0, 5)}, citas de ${config.duracionCitaMin} minutos` : null}>
+        <button className="btn btn-icono" onClick={() => setDia(mover(dia, -1))} aria-label="Día anterior"><ChevronLeft aria-hidden="true" /></button>
         <button className="btn" onClick={() => setDia(iso(new Date()))} disabled={esHoy}>Hoy</button>
-        <button className="btn" onClick={() => setDia(mover(dia, 1))} aria-label="Día siguiente">→</button>
+        <button className="btn btn-icono" onClick={() => setDia(mover(dia, 1))} aria-label="Día siguiente"><ChevronRight aria-hidden="true" /></button>
         <input type="date" className="input w-auto" value={dia} onChange={(e) => e.target.value && setDia(e.target.value)} aria-label="Ir a fecha" />
       </Encabezado>
 
       <Mensaje estado={estado} />
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6 items-start">
-        <Seccion indice="01" titulo={hayFiltro ? `${visibles.length} de ${citas.length} citas` : `${citas.length} cita${citas.length === 1 ? '' : 's'}`} className="aparece">
+        <Seccion titulo={hayFiltro ? `${visibles.length} de ${citas.length} citas` : `${citas.length} cita${citas.length === 1 ? '' : 's'}`}>
           {citas.length > 0 && (
             <div className="flex flex-col gap-3 pb-4">
               <div className="flex flex-wrap items-center gap-2">
@@ -90,13 +91,13 @@ export function Agenda() {
                 </select>
                 <button type="button" className="btn btn-texto" aria-label="Invertir orden"
                   onClick={() => setOrden((o) => ({ ...o, direccion: o.direccion === 'asc' ? 'desc' : 'asc' }))}>
-                  {orden.direccion === 'asc' ? '↑ Ascendente' : '↓ Descendente'}
+                  {orden.direccion === 'asc' ? <><ArrowUp aria-hidden="true" />Ascendente</> : <><ArrowDown aria-hidden="true" />Descendente</>}
                 </button>
               </div>
               <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por estado">
                 {ESTADOS_CITA.filter((e) => conteo(e.valor) > 0).map((e) => (
                   <button key={e.valor} type="button" aria-pressed={estados.includes(e.valor)} onClick={() => alternarEstado(e.valor)}
-                    className={`btn btn-sm ${estados.includes(e.valor) ? 'btn-primario' : ''}`}>
+                    className="btn btn-sm">
                     {e.etiqueta} <span className="num opacity-70">{conteo(e.valor)}</span>
                   </button>
                 ))}
@@ -112,10 +113,10 @@ export function Agenda() {
                   onClick={() => navigate(`/pacientes/${c.paciente.idPaciente}`)}>
                   {c.paciente.nombresCompletos} {c.paciente.apellidosCompletos}
                 </button>
-                <p className="tenue text-xs">{c.motivo || 'Sin motivo'} · {c.duracionMin} min{c.llegadaEn ? ` · llegó ${hora(c.llegadaEn)}` : ''}</p>
+                <p className="tenue text-xs">{c.motivo || 'Sin motivo'}, {c.duracionMin} min{c.llegadaEn ? `, llegó a las ${hora(c.llegadaEn)}` : ''}</p>
               </div>
               <Estado valor={c.estado} />
-              <div className="flex gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {c.estado === 'Programada' && <button className="btn btn-sm" onClick={() => accion(() => api.post(`/citas/${c.idCita}/estado`, { estado: 'Confirmada' }))}>Confirmar</button>}
                 {['Programada', 'Confirmada'].includes(c.estado) && (
                   <>
@@ -125,7 +126,7 @@ export function Agenda() {
                     <button className="btn btn-sm btn-texto btn-peligro" onClick={() => window.confirm('¿Cancelar esta cita?') && accion(() => api.post(`/citas/${c.idCita}/estado`, { estado: 'Cancelada' }))}>Cancelar</button>
                   </>
                 )}
-                {c.estado === 'EnEspera' && <button className="btn btn-sm btn-primario" onClick={() => navigate(`/triaje/${c.paciente.idPaciente}?cita=${c.idCita}`)}>Triaje<span className="flecha">→</span></button>}
+                {c.estado === 'EnEspera' && <button className="btn btn-sm btn-primario" onClick={() => navigate(`/triaje/${c.paciente.idPaciente}?cita=${c.idCita}`)}>Triaje</button>}
               </div>
               {reprogramando?.cita.idCita === c.idCita && (
                 <div className="w-full flex flex-wrap gap-2 items-end pt-3">
@@ -139,8 +140,8 @@ export function Agenda() {
           ))}
         </Seccion>
 
-        <form onSubmit={crear} className="tarjeta flex flex-col gap-4 aparece">
-          <div className="flex items-baseline gap-3"><span className="indice">02</span><h2 className="h2">Nueva cita</h2></div>
+        <form onSubmit={crear} className="tarjeta flex flex-col gap-4">
+          <h2 className="h2">Nueva cita</h2>
           <BuscadorPaciente valor={nueva.paciente} onElegir={(p) => setNueva({ ...nueva, paciente: p })} />
           <Campo etiqueta={`Hora (${largo(dia)})`}>
             <input type="time" className="input" required value={nueva.hora} step={300}
@@ -150,7 +151,7 @@ export function Agenda() {
           <Campo etiqueta="Motivo breve (opcional)">
             <input className="input" maxLength={255} value={nueva.motivo} onChange={(e) => setNueva({ ...nueva, motivo: e.target.value })} placeholder="Control, chequeo, resultados…" />
           </Campo>
-          <button className="btn btn-primario self-start">Agendar<span className="flecha">→</span></button>
+          <button className="btn btn-primario self-start">Agendar</button>
           <hr className="regla" />
           <p className="tenue text-xs">¿Llegó sin cita? Selecciónelo arriba y regístrelo directamente en sala de espera.</p>
           <button type="button" className="btn self-start" onClick={sinCita}>Registrar llegada sin cita</button>

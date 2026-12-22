@@ -1,20 +1,24 @@
+import { lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import { puede } from './auth/permisos';
 import { Marco } from './components/Marco';
 import { LoginPage } from './pages/LoginPage';
 import { Hoy } from './pages/Hoy';
-import { Agenda } from './pages/Agenda';
-import { Triaje } from './pages/Triaje';
-import { CambiarPassword } from './pages/CambiarPassword';
-import { Pacientes } from './pages/pacientes/Pacientes';
-import { PacienteForm } from './pages/pacientes/PacienteForm';
-import { Paciente } from './pages/pacientes/Paciente';
-import { ConsultaEditor } from './pages/consultas/ConsultaEditor';
-import { ConsultaDetalle } from './pages/consultas/ConsultaDetalle';
-import { UsuariosPage } from './pages/admin/UsuariosPage';
-import { ConfiguracionPage } from './pages/admin/ConfiguracionPage';
-import { AuditoriaPage } from './pages/admin/AuditoriaPage';
+
+// Cada pantalla se descarga al abrirla: la portada y "Hoy" cargan sin esperar al resto.
+const pantalla = (cargar, nombre) => lazy(() => cargar().then((m) => ({ default: m[nombre] })));
+const Agenda = pantalla(() => import('./pages/Agenda'), 'Agenda');
+const Triaje = pantalla(() => import('./pages/Triaje'), 'Triaje');
+const CambiarPassword = pantalla(() => import('./pages/CambiarPassword'), 'CambiarPassword');
+const Pacientes = pantalla(() => import('./pages/pacientes/Pacientes'), 'Pacientes');
+const PacienteForm = pantalla(() => import('./pages/pacientes/PacienteForm'), 'PacienteForm');
+const Paciente = pantalla(() => import('./pages/pacientes/Paciente'), 'Paciente');
+const ConsultaEditor = pantalla(() => import('./pages/consultas/ConsultaEditor'), 'ConsultaEditor');
+const ConsultaDetalle = pantalla(() => import('./pages/consultas/ConsultaDetalle'), 'ConsultaDetalle');
+const UsuariosPage = pantalla(() => import('./pages/admin/UsuariosPage'), 'UsuariosPage');
+const ConfiguracionPage = pantalla(() => import('./pages/admin/ConfiguracionPage'), 'ConfiguracionPage');
+const AuditoriaPage = pantalla(() => import('./pages/admin/AuditoriaPage'), 'AuditoriaPage');
 
 const ConSesion = ({ children }) => {
   const { usuario, cargando } = useAuth();

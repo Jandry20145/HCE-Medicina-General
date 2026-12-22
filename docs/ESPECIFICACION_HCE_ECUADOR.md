@@ -1,6 +1,6 @@
 # Especificación integral · HCE de consulta externa de medicina general (Ecuador)
 
-**Producto:** BioHCEMG · **Versión del documento:** 1.0 · **Fecha:** 24 de noviembre de 2026
+**Producto:** SoftMed · **Versión del documento:** 1.0 · **Fecha:** 24 de noviembre de 2026
 **Elaborado como:** equipo de medicina general, informática en salud, UX clínica, seguridad de la
 información y asesoría jurídica sanitaria (perspectivas simuladas; **no sustituye** la revisión de
 un abogado, del responsable de protección de datos ni de la dirección médica del establecimiento).
@@ -13,7 +13,7 @@ un abogado, del responsable de protección de datos ni de la dirección médica 
 | **[BUENA PRÁCTICA]** | Recomendación profesional o de seguridad; no es exigencia legal identificada. |
 | **[DISEÑO]** | Decisión de producto de este equipo. |
 | **[VERIFICAR]** | Dato no confirmado: se convierte en tarea de verificación (sección 13). |
-| ✅ Piloto | Implementado en la versión actual de BioHCEMG. |
+| ✅ Piloto | Implementado en la versión actual de SoftMed. |
 | ⏳ Posterior | Planificado para una versión siguiente. |
 
 Todos los ejemplos usan pacientes ficticios. Ningún dato de este documento proviene de pacientes
@@ -31,7 +31,7 @@ el correo o en papel. Eso produce omisiones (alergias no vistas, resultados sin 
 duplicados (dos historias para la misma persona) y consultas en las que el médico dedica más tiempo
 a buscar que a atender.
 
-BioHCEMG acompaña el recorrido completo del paciente ambulatorio (cita → llegada → triaje →
+SoftMed acompaña el recorrido completo del paciente ambulatorio (cita → llegada → triaje →
 consulta → órdenes y receta → firma → indicaciones → seguimiento) en una sola historia clínica,
 con cada actor documentando solo lo que le corresponde.
 
@@ -76,7 +76,7 @@ cada fila indica el estado de la verificación. Ninguna fila debe presentarse co
 
 ### 2.1 Matriz normativa
 
-| # | Norma / instrumento | Autoridad | Ámbito | Requisito que afecta a la HCE | Implementación en BioHCEMG | Evidencia de cumplimiento | Estado de verificación |
+| # | Norma / instrumento | Autoridad | Ámbito | Requisito que afecta a la HCE | Implementación en SoftMed | Evidencia de cumplimiento | Estado de verificación |
 |---|---|---|---|---|---|---|---|
 | L1 | **Ley Orgánica de Salud**, art. 7 lit. f (derecho a historia clínica única y a la confidencialidad de su contenido) | Asamblea Nacional | Todo el Sistema Nacional de Salud | Una sola historia por paciente; confidencialidad del contenido. | Identificador único por cédula; bloqueo de duplicados; acceso por rol; auditoría de cada apertura. ✅ | Restricción `UNIQUE` en cédula; registros `HCE_CONSULTADA` en auditoría. | Literal citado por el MSP en [comunicado oficial](https://www.salud.gob.ec/comunicado-legislacion-prohibe-divulgacion-de-datos-personales/). **[VERIFICAR]** texto consolidado vigente. |
 | L2 | **Ley de Derechos y Amparo del Paciente** (Ley 77, RO Supl. 626, 3-feb-1995), art. 4 (confidencialidad de consulta, examen, diagnóstico, tratamiento) | Congreso Nacional | Pacientes de todo establecimiento | Confidencialidad de toda la información clínica. | Datos clínicos solo para Medicina y Enfermería; Administración sin acceso clínico. ✅ | Matriz de permisos (sección 4.3) y pruebas automáticas de permisos. | Ficha en [gob.ec/regulaciones](https://www.gob.ec/regulaciones/ley-derechos-amparo-paciente). **[VERIFICAR]** reformas posteriores a 2006. |
@@ -470,7 +470,7 @@ Ver [ADR-001](adr/ADR-001-evolucion-a-nivel-hce-pediatrica.md). Resumen:
 |---|---|---|---|
 | 1. Descubrimiento | Observación de 10 consultas reales (sin capturar datos), entrevistas a 3 médicos, 2 enfermeras | Equipo UX + dirección médica | Recorrido validado |
 | 2. Validación legal | Respuesta a las preguntas jurídicas (abajo), evaluación de impacto si aplica | Asesoría jurídica + responsable de datos | Matriz 2.1 sin filas críticas en [VERIFICAR] |
-| 3. Prototipo | Versión actual de BioHCEMG | Desarrollo | Flujo A–G completo con datos sintéticos |
+| 3. Prototipo | Versión actual de SoftMed | Desarrollo | Flujo A–G completo con datos sintéticos |
 | 4. Usabilidad | 5 sesiones con tareas cronometradas | UX | Triaje < 3 min; consulta simple documentada < 8 min |
 | 5. Piloto | 1 consultorio, 4 semanas, papel como respaldo | Dirección médica | Sin incidentes de seguridad; 90 % de consultas firmadas el mismo día |
 | 6. Capacitación | Guía de 2 páginas por rol + sesión de 1 h | Enfermería y médico líder | Cada usuario completa un caso ficticio |

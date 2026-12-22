@@ -1,73 +1,22 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ClipboardPlus, HeartPulse, Settings, ShieldCheck, Stethoscope } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
+import { Logo } from '../components/Logo';
+import { DEMO, ROLES_DEMO } from '../demo/roles';
 import './LoginPage.css';
 
-// Trazo de monitor: 6 latidos por barrido. Barrido de 4,8 s → 75 latidos por minuto.
-const ANCHO = 1200;
-const BASE = 70;
-const LATIDOS = 6;
-const BARRIDO_MS = 4800;
-const LPM = Math.round((LATIDOS * 60000) / BARRIDO_MS);
-
+const BASE = 66;
 /** Un latido (P, QRS, T) de 200 unidades de ancho a partir de x. */
-function latido(x) {
-  return [
-    `L${x + 40} ${BASE}`,
-    `C${x + 48} ${BASE - 9} ${x + 58} ${BASE - 9} ${x + 66} ${BASE}`, // onda P
-    `L${x + 80} ${BASE}`,
-    `L${x + 86} ${BASE + 10}`, // Q
-    `L${x + 96} ${BASE - 52}`, // R
-    `L${x + 106} ${BASE + 20}`, // S
-    `L${x + 114} ${BASE}`,
-    `L${x + 128} ${BASE}`,
-    `C${x + 140} ${BASE - 16} ${x + 158} ${BASE - 16} ${x + 170} ${BASE}`, // onda T
-    `L${x + 200} ${BASE}`,
-  ].join(' ');
-}
-const TRAZO = `M0 ${BASE} ` + Array.from({ length: LATIDOS }, (_, i) => latido(i * 200)).join(' ');
+const latido = (x) => `L${x + 40} ${BASE}C${x + 48} ${BASE - 9} ${x + 58} ${BASE - 9} ${x + 66} ${BASE}L${x + 80} ${BASE}L${x + 86} ${BASE + 10}L${x + 96} ${BASE - 52}L${x + 106} ${BASE + 20}L${x + 114} ${BASE}L${x + 128} ${BASE}C${x + 140} ${BASE - 16} ${x + 158} ${BASE - 16} ${x + 170} ${BASE}L${x + 200} ${BASE}`;
+const TRAZO = `M0 ${BASE}${[0, 200, 400, 600].map(latido).join('')}`;
 
-/** Barrido de monitor: el trazo nuevo aparece detrás de un punto y borra el anterior justo delante. */
-function useMonitor(svgRef, puntoRef) {
-  useLayoutEffect(() => {
-    const svg = svgRef.current;
-    const punto = puntoRef.current;
-    if (!svg || !punto) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      svg.style.setProperty('--x', '100%');
-      return undefined;
-    }
-    // Altura del trazo para cada x, para que el punto lo siga.
-    const path = svg.querySelector('path');
-    const total = path.getTotalLength();
-    const alturas = new Float32Array(ANCHO + 1).fill(BASE);
-    for (let l = 0; l <= total; l += 1.5) {
-      const p = path.getPointAtLength(l);
-      alturas[Math.round(p.x)] = p.y;
-    }
-    let id;
-    const inicio = performance.now();
-    const paso = (t) => {
-      const f = ((t - inicio) % BARRIDO_MS) / BARRIDO_MS;
-      const x = f * ANCHO;
-      svg.style.setProperty('--x', `${f * 100}%`);
-      punto.setAttribute('cx', x);
-      punto.setAttribute('cy', alturas[Math.round(x)]);
-      id = requestAnimationFrame(paso);
-    };
-    id = requestAnimationFrame(paso);
-    return () => cancelAnimationFrame(id);
-  }, [svgRef, puntoRef]);
-}
-
-function useReloj() {
-  const [ahora, setAhora] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setAhora(new Date()), 15000);
-    return () => clearInterval(id);
-  }, []);
-  return ahora;
-}
+const PASOS = [
+  { icono: HeartPulse, titulo: 'Triaje con avisos en vivo', texto: 'Los signos fuera de rango se señalan mientras se escriben.' },
+  { icono: ClipboardPlus, titulo: 'Nota y receta en una pantalla', texto: 'Con el catálogo CIE-10 y las alergias siempre a la vista.' },
+  { icono: ShieldCheck, titulo: 'Firmada y auditada', texto: 'La nota firmada no se edita: se corrige con adendas.' },
+];
+const ICONO_ROL = { medico: Stethoscope, enfermeria: HeartPulse, admin: Settings };
 
 export const LoginPage = () => {
   const { usuario, login, aviso } = useAuth();
@@ -77,22 +26,18 @@ export const LoginPage = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
-  const svgRef = useRef(null);
-  const puntoRef = useRef(null);
-  const ahora = useReloj();
-  useMonitor(svgRef, puntoRef);
+  const destino = location.state?.from?.pathname || '/';
 
-  useEffect(() => { document.title = 'Acceso · HCE'; }, []);
+  useEffect(() => { document.title = DEMO ? 'SoftMed, historia clínica electrónica' : 'Acceso | SoftMed'; }, []);
 
-  if (usuario) return <Navigate to={location.state?.from?.pathname || '/'} replace />;
+  if (usuario) return <Navigate to={destino} replace />;
 
-  const enviar = async (e) => {
-    e.preventDefault();
+  const entrar = async (nombre, clave) => {
     setError('');
     setEnviando(true);
     try {
-      await login(username.trim(), password);
-      navigate(location.state?.from?.pathname || '/', { replace: true });
+      await login(nombre, clave);
+      navigate(destino, { replace: true });
     } catch (err) {
       setError(err.message);
       setPassword('');
@@ -100,82 +45,65 @@ export const LoginPage = () => {
       setEnviando(false);
     }
   };
-
   const mensaje = error || aviso;
-  const fecha = ahora.toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' });
-  const hora = ahora.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', hour12: false });
 
   return (
-    <main className="acceso">
-      <section className="acceso-relato">
-        <header className="acceso-cabecera">
-          <span className="acceso-marca">HCE</span>
-          <span className="acceso-etiqueta">Medicina General</span>
-        </header>
+    <div className="acceso">
+      <main className="acceso-entrada">
+        <header><Logo /></header>
+        <div className="acceso-cuerpo">
+          <h1>{DEMO ? 'Pruebe SoftMed con un clic' : 'Acceso del personal'}</h1>
+          <p className="acceso-bajada">
+            {DEMO ? 'Historia clínica electrónica para medicina general. Elija un rol: no necesita cuenta ni contraseña.'
+              : 'Ingrese con el usuario que le asignó el administrador.'}
+          </p>
+          {mensaje && <p className="aviso aviso-critico mb-4" role="alert">{mensaje}</p>}
 
-        <div className="acceso-titular">
-          <p className="acceso-etiqueta acceso-entra" style={{ '--d': '0.05s' }}>Historia clínica electrónica</p>
-          <h1>
-            <span className="acceso-linea"><span style={{ '--d': '0.1s' }}>Cada consulta,</span></span>
-            <span className="acceso-linea acceso-tenue"><span style={{ '--d': '0.22s' }}>completa y segura.</span></span>
-          </h1>
-          <p className="acceso-bajada acceso-entra" style={{ '--d': '0.45s' }}>
-            Triaje, nota médica, diagnóstico CIE-10 y receta en un solo registro.
-            Firmado, auditado y solo para el personal autorizado.
+          {DEMO ? (
+            <ul className="acceso-roles">
+              {ROLES_DEMO.map((r, i) => {
+                const Icono = ICONO_ROL[r.usuario];
+                return (
+                  <li key={r.usuario}>
+                    <button type="button" className={`acceso-rol ${i === 0 ? 'acceso-rol-principal' : ''}`} disabled={enviando} onClick={() => entrar(r.usuario, '')}>
+                      <Icono aria-hidden="true" strokeWidth={1.9} /><strong>{r.nombre}</strong><span>{r.detalle}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <form className="acceso-formulario" onSubmit={(e) => { e.preventDefault(); entrar(username.trim(), password); }}>
+              <label className="campo">
+                <span>Usuario</span>
+                <input className="input" autoComplete="username" autoCapitalize="none" required autoFocus value={username} onChange={(e) => setUsername(e.target.value)} />
+              </label>
+              <label className="campo">
+                <span>Contraseña</span>
+                <input className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+              </label>
+              <button className="btn btn-primario" disabled={enviando}>{enviando ? 'Verificando…' : 'Entrar'}</button>
+            </form>
+          )}
+
+          <p className="acceso-ayuda">
+            {DEMO ? 'Los pacientes son ficticios. Lo que cambie se guarda solo en esta pestaña y se borra al cerrarla.'
+              : 'Tras 5 intentos fallidos el acceso se bloquea 15 minutos. Si olvidó su contraseña, el administrador la restablece.'}
           </p>
         </div>
+      </main>
 
-        <figure className="acceso-monitor acceso-entra" style={{ '--d': '0.6s' }} aria-hidden="true">
-          <svg ref={svgRef} viewBox={`0 0 ${ANCHO} 110`} preserveAspectRatio="none">
-            <path d={TRAZO} vectorEffect="non-scaling-stroke" />
-            <circle ref={puntoRef} r="4" cx="0" cy={BASE} />
-          </svg>
-          <figcaption>
-            <span className="acceso-latido" />
-            <span className="acceso-etiqueta">FC</span>
-            <strong>{LPM}</strong>
-            <span className="acceso-etiqueta">lpm</span>
-          </figcaption>
-        </figure>
-
-        <ol className="acceso-claves acceso-entra" style={{ '--d': '0.75s' }}>
-          <li><span>01</span>Triaje con alertas en vivo</li>
-          <li><span>02</span>Catálogo CIE-10 completo</li>
-          <li><span>03</span>Nota firmada, corregida solo con adendas</li>
-        </ol>
+      <section className="acceso-relato" aria-label="Qué hace SoftMed">
+        <p className="acceso-lema">Cada consulta, completa y segura.</p>
+        <div className="acceso-trazo" aria-hidden="true">
+          <svg viewBox="0 0 800 96" preserveAspectRatio="none"><path d={TRAZO} vectorEffect="non-scaling-stroke" /></svg>
+        </div>
+        <ul className="acceso-pasos">
+          {PASOS.map(({ icono: Icono, titulo, texto }) => (
+            <li key={titulo}><Icono aria-hidden="true" strokeWidth={1.9} /><strong>{titulo}</strong><span>{texto}</span></li>
+          ))}
+        </ul>
       </section>
-
-      <section className="acceso-panel">
-        <form className="acceso-tarjeta acceso-entra" style={{ '--d': '0.3s' }} onSubmit={enviar} noValidate>
-          <div className="acceso-tarjeta-cabeza">
-            <span className="acceso-etiqueta">{fecha} · <span className="num">{hora}</span></span>
-            <h2>Acceso del personal</h2>
-            <p>Ingrese con el usuario que le asignó el administrador.</p>
-          </div>
-
-          {mensaje && <p className="acceso-error" role="alert">{mensaje}</p>}
-
-          <label className="acceso-campo">
-            <span>Usuario</span>
-            <input autoComplete="username" required autoFocus value={username} onChange={(e) => setUsername(e.target.value)} />
-          </label>
-          <label className="acceso-campo">
-            <span>Contraseña</span>
-            <input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-          </label>
-
-          <button className="acceso-boton" disabled={enviando || !username || !password}>
-            {enviando ? 'Verificando…' : 'Entrar'}
-            <span className="acceso-flecha" aria-hidden="true">→</span>
-          </button>
-
-          <ul className="acceso-notas">
-            <li>La sesión dura 8 horas.</li>
-            <li>Tras 5 intentos fallidos el acceso se bloquea 15 minutos.</li>
-            <li>¿Olvidó su contraseña? El administrador la restablece.</li>
-          </ul>
-        </form>
-      </section>
-    </main>
+    </div>
   );
 };

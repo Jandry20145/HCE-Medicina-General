@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, apiFetch } from '../../services/api';
 import { useAuth } from '../../auth/AuthContext';
 import { puede } from '../../auth/permisos';
+import { X } from 'lucide-react';
 import { Alergias, Campo, Encabezado, Estado, Mensaje, Seccion, Vacio } from '../../components/ui';
 import { fecha, fechaHora } from '../../utils/formato';
 import { calcularEdad, calcularImc } from '../../utils/clinica';
@@ -63,10 +64,10 @@ export function Paciente() {
 
   return (
     <>
-      <Encabezado indice={`${p.numeroHistoriaClinica} · CI ${p.cedulaIdentidad}`} titulo={`${p.nombresCompletos} ${p.apellidosCompletos}`}
-        subtitulo={`${calcularEdad(p.fechaNacimiento)} años · ${p.sexo}${p.seguroSalud ? ` · ${p.seguroSalud}` : ''} · historia abierta el ${fecha(hce.historia_clinica.fechaApertura)}`}>
+      <Encabezado titulo={`${p.nombresCompletos} ${p.apellidosCompletos}`}
+        datos={[p.numeroHistoriaClinica, `Cédula ${p.cedulaIdentidad}`, `${calcularEdad(p.fechaNacimiento)} años`, p.sexo, p.seguroSalud && `Seguro: ${p.seguroSalud}`, `Historia abierta el ${fecha(hce.historia_clinica.fechaApertura)}`]}>
         {puede(usuario, 'triaje') && <button className="btn btn-acento" onClick={() => navigate(`/triaje/${id}`)}>Triaje</button>}
-        {puede(usuario, 'consulta') && <button className="btn btn-primario" onClick={() => navigate(`/consultas/nueva/${id}`)}>Nueva consulta<span className="flecha">→</span></button>}
+        {puede(usuario, 'consulta') && <button className="btn btn-primario" onClick={() => navigate(`/consultas/nueva/${id}`)}>Nueva consulta</button>}
         <Link to={`/pacientes/${id}/editar`} className="btn">Editar datos</Link>
         {puede(usuario, 'documentos') && <button className="btn" onClick={pdf}>Historia en PDF</button>}
       </Encabezado>
@@ -75,10 +76,10 @@ export function Paciente() {
       <div className="mb-6"><Alergias lista={alergias} /></div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-6 items-start">
-        <div className="flex flex-col gap-6 escalonado">
-          <Seccion indice="01" titulo="Consultas">
+        <div className="flex flex-col gap-6">
+          <Seccion titulo="Consultas">
             {consultas.length === 0 ? <Vacio>Sin consultas registradas.</Vacio> : consultas.map((c) => (
-              <Link key={c.idConsulta} to={`/consultas/${c.idConsulta}`} className="fila hover:bg-[#fafbfa] -mx-2 px-2 rounded-lg">
+              <Link key={c.idConsulta} to={`/consultas/${c.idConsulta}`} className="fila fila-enlace">
                 <span className="num text-xs tenue w-36 shrink-0">{fechaHora(c.fechaHoraAtencion)}</span>
                 <div className="min-w-0 flex-1">
                   <p className="font-medium truncate">{c.motivoConsulta}</p>
@@ -89,13 +90,13 @@ export function Paciente() {
             ))}
           </Seccion>
 
-          <Seccion indice="02" titulo="Procedimientos de enfermería"
+          <Seccion titulo="Procedimientos de enfermería"
             accion={puede(usuario, 'registrarProcedimiento') && !proc && <button className="btn btn-sm" onClick={() => setProc({ tipo: 'Inyectable', descripcion: '' })}>Registrar</button>}>
             {proc && (
               <form onSubmit={guardarProc} className="tarjeta-plana grid grid-cols-1 sm:grid-cols-[180px_1fr_auto] gap-3 items-end mb-4">
                 <Campo etiqueta="Tipo"><select className="input" value={proc.tipo} onChange={(e) => setProc({ ...proc, tipo: e.target.value })}>{Object.entries(TIPOS_PROC).map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></Campo>
                 <Campo etiqueta="Detalle (medicamento, dosis, vía, sitio, indicación médica)"><input className="input" required maxLength={500} value={proc.descripcion} onChange={(e) => setProc({ ...proc, descripcion: e.target.value })} /></Campo>
-                <div className="flex gap-1"><button className="btn btn-sm btn-acento">Guardar</button><button type="button" className="btn btn-sm btn-texto" onClick={() => setProc(null)}>×</button></div>
+                <div className="flex gap-1"><button className="btn btn-sm btn-acento">Guardar</button><button type="button" className="btn btn-sm btn-texto btn-icono" aria-label="Cancelar" onClick={() => setProc(null)}><X aria-hidden="true" /></button></div>
               </form>
             )}
             {procedimientos.length === 0 ? <Vacio>Sin procedimientos.</Vacio> : procedimientos.map((x) => (
@@ -109,8 +110,8 @@ export function Paciente() {
           </Seccion>
         </div>
 
-        <div className="flex flex-col gap-6 escalonado">
-          <Seccion indice="03" titulo="Últimos signos vitales">
+        <div className="flex flex-col gap-6">
+          <Seccion titulo="Últimos signos vitales">
             {!ultimos ? <Vacio>Sin registros.</Vacio> : (
               <>
                 <dl className="grid grid-cols-3 gap-y-4 gap-x-2">
@@ -120,12 +121,12 @@ export function Paciente() {
                       <div key={k}><dt className="etiqueta">{k}</dt><dd className="num text-lg font-medium mt-1">{v ?? '—'}<span className="tenue text-xs"> {v != null ? u : ''}</span></dd></div>
                     ))}
                 </dl>
-                <p className="tenue text-xs mt-4">{fechaHora(ultimos.fecha)} · {ultimos.enfermero?.nombresCompletos}</p>
+                <p className="tenue text-xs mt-4">{fechaHora(ultimos.fecha)}, {ultimos.enfermero?.nombresCompletos}</p>
               </>
             )}
           </Seccion>
 
-          <Seccion indice="04" titulo="Antecedentes"
+          <Seccion titulo="Antecedentes"
             accion={puede(usuario, 'antecedentes') && !ant && <button className="btn btn-sm" onClick={() => setAnt({ tipoAntecedente: 'Personal', enfermedadAsociada: '', parentescoFamiliar: '', descripcionAdicional: '' })}>Añadir</button>}>
             {ant && (
               <form onSubmit={guardarAnt} className="tarjeta-plana flex flex-col gap-3 mb-4">
@@ -142,20 +143,20 @@ export function Paciente() {
                 <div key={t} className="mb-3">
                   <p className="etiqueta mb-1.5">{t}</p>
                   <ul className="flex flex-col gap-1">
-                    {items.map((a) => <li key={a.idAntecedente} className={t === 'Alergia' ? 'text-[var(--critico)] font-medium' : ''}>{a.enfermedadAsociada}{a.parentescoFamiliar ? ` (${a.parentescoFamiliar})` : ''}{a.descripcionAdicional ? <span className="tenue"> · {a.descripcionAdicional}</span> : ''}</li>)}
+                    {items.map((a) => <li key={a.idAntecedente} className={t === 'Alergia' ? 'text-[var(--critico)] font-medium' : ''}>{a.enfermedadAsociada}{a.parentescoFamiliar ? ` (${a.parentescoFamiliar})` : ''}{a.descripcionAdicional ? <span className="tenue">, {a.descripcionAdicional}</span> : ''}</li>)}
                   </ul>
                 </div>
               );
             })}
           </Seccion>
 
-          <Seccion indice="05" titulo="Citas próximas" accion={puede(usuario, 'agenda') && <Link to="/agenda" className="btn btn-sm">Agendar</Link>}>
+          <Seccion titulo="Citas próximas" accion={puede(usuario, 'agenda') && <Link to="/agenda" className="btn btn-sm">Agendar</Link>}>
             {proximas.length === 0 ? <Vacio>Sin citas pendientes.</Vacio> : proximas.map((c) => (
               <div key={c.idCita} className="fila"><span className="num text-sm flex-1">{fechaHora(c.fechaHora)}</span><Estado valor={c.estado} /></div>
             ))}
           </Seccion>
 
-          <Seccion indice="06" titulo="Contacto">
+          <Seccion titulo="Contacto">
             <dl className="grid grid-cols-[110px_1fr] gap-y-2 text-[13.5px]">
               <dt className="tenue">Teléfono</dt><dd className="num">{p.telefono || '—'}</dd>
               <dt className="tenue">Correo</dt><dd className="truncate">{p.correoElectronico || '—'}</dd>

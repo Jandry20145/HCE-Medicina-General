@@ -1,0 +1,2237 @@
+{
+ "pacientes": [
+  {
+   "apellidosCompletos": "Guamán Pillco",
+   "cedulaIdentidad": "0199000001",
+   "correoElectronico": "paciente1@example.com",
+   "direccion": "Av. Loja y Remigio Crespo, Cuenca",
+   "estadoCivil": "Casada",
+   "fechaNacimiento": "1988-03-14",
+   "idPaciente": 1,
+   "nombresCompletos": "María Fernanda",
+   "numeroHistoriaClinica": "HC-00001",
+   "ocupacion": "Docente",
+   "seguroSalud": "IESS",
+   "sexo": "Femenino",
+   "telefono": "000 000 0001"
+  },
+  {
+   "apellidosCompletos": "Morocho Sarmiento",
+   "cedulaIdentidad": "0199000002",
+   "correoElectronico": "paciente2@example.com",
+   "direccion": "Calle Larga, Cuenca",
+   "estadoCivil": "Casado",
+   "fechaNacimiento": "1965-11-02",
+   "idPaciente": 2,
+   "nombresCompletos": "José Luis",
+   "numeroHistoriaClinica": "HC-00002",
+   "ocupacion": "Comerciante",
+   "seguroSalud": "IESS",
+   "sexo": "Masculino",
+   "telefono": "000 000 0002"
+  },
+  {
+   "apellidosCompletos": "Cárdenas Ortiz",
+   "cedulaIdentidad": "0199000003",
+   "correoElectronico": "paciente3@example.com",
+   "direccion": "Av. Ordóñez Lasso, Cuenca",
+   "estadoCivil": "Soltera",
+   "fechaNacimiento": "1995-07-21",
+   "idPaciente": 3,
+   "nombresCompletos": "Ana Lucía",
+   "numeroHistoriaClinica": "HC-00003",
+   "ocupacion": "Contadora",
+   "seguroSalud": "Privado",
+   "sexo": "Femenino",
+   "telefono": "000 000 0003"
+  },
+  {
+   "apellidosCompletos": "Peñafiel León",
+   "cedulaIdentidad": "0199000004",
+   "correoElectronico": "paciente4@example.com",
+   "direccion": "Sector El Arenal, Cuenca",
+   "estadoCivil": "Divorciado",
+   "fechaNacimiento": "1979-01-30",
+   "idPaciente": 4,
+   "nombresCompletos": "Carlos Andrés",
+   "numeroHistoriaClinica": "HC-00004",
+   "ocupacion": "Albañil",
+   "seguroSalud": "Ninguno",
+   "sexo": "Masculino",
+   "telefono": "000 000 0004"
+  },
+  {
+   "apellidosCompletos": "Quizhpi Tenesaca",
+   "cedulaIdentidad": "0199000005",
+   "correoElectronico": "paciente5@example.com",
+   "direccion": "Parroquia Ricaurte, Cuenca",
+   "estadoCivil": "Viuda",
+   "fechaNacimiento": "1952-05-09",
+   "idPaciente": 5,
+   "nombresCompletos": "Rosa Elena",
+   "numeroHistoriaClinica": "HC-00005",
+   "ocupacion": "Jubilada",
+   "seguroSalud": "IESS",
+   "sexo": "Femenino",
+   "telefono": "000 000 0005"
+  },
+  {
+   "apellidosCompletos": "Vintimilla Arias",
+   "cedulaIdentidad": "0199000006",
+   "correoElectronico": "paciente6@example.com",
+   "direccion": "Av. 12 de Abril, Cuenca",
+   "estadoCivil": "Soltero",
+   "fechaNacimiento": "2003-09-12",
+   "idPaciente": 6,
+   "nombresCompletos": "Diego Sebastián",
+   "numeroHistoriaClinica": "HC-00006",
+   "ocupacion": "Estudiante",
+   "seguroSalud": "Ninguno",
+   "sexo": "Masculino",
+   "telefono": "000 000 0006"
+  },
+  {
+   "apellidosCompletos": "Zhunio Calle",
+   "cedulaIdentidad": "0199000007",
+   "correoElectronico": "paciente7@example.com",
+   "direccion": "Baños, Cuenca",
+   "estadoCivil": "Casada",
+   "fechaNacimiento": "1970-12-25",
+   "idPaciente": 7,
+   "nombresCompletos": "Gloria Esperanza",
+   "numeroHistoriaClinica": "HC-00007",
+   "ocupacion": "Ama de casa",
+   "seguroSalud": "Seguro Campesino",
+   "sexo": "Femenino",
+   "telefono": "000 000 0007"
+  },
+  {
+   "apellidosCompletos": "Bermeo Crespo",
+   "cedulaIdentidad": "0199000008",
+   "correoElectronico": "paciente8@example.com",
+   "direccion": "Totoracocha, Cuenca",
+   "estadoCivil": "Casado",
+   "fechaNacimiento": "1958-04-03",
+   "idPaciente": 8,
+   "nombresCompletos": "Luis Fernando",
+   "numeroHistoriaClinica": "HC-00008",
+   "ocupacion": "Chofer profesional",
+   "seguroSalud": "IESS",
+   "sexo": "Masculino",
+   "telefono": "000 000 0008"
+  },
+  {
+   "apellidosCompletos": "Ochoa Maldonado",
+   "cedulaIdentidad": "0199000009",
+   "correoElectronico": "paciente9@example.com",
+   "direccion": "Misicata, Cuenca",
+   "estadoCivil": "Soltera",
+   "fechaNacimiento": "2010-02-17",
+   "idPaciente": 9,
+   "nombresCompletos": "Valentina",
+   "numeroHistoriaClinica": "HC-00009",
+   "ocupacion": "Estudiante",
+   "seguroSalud": "Ninguno",
+   "sexo": "Femenino",
+   "telefono": "000 000 0009"
+  },
+  {
+   "apellidosCompletos": "Cordero Toral",
+   "cedulaIdentidad": "0199000010",
+   "correoElectronico": "paciente10@example.com",
+   "direccion": "Ciudadela Uncovía, Cuenca",
+   "estadoCivil": "Casado",
+   "fechaNacimiento": "1985-08-08",
+   "idPaciente": 10,
+   "nombresCompletos": "Patricio Javier",
+   "numeroHistoriaClinica": "HC-00010",
+   "ocupacion": "Ingeniero",
+   "seguroSalud": "Privado",
+   "sexo": "Masculino",
+   "telefono": "000 000 0010"
+  },
+  {
+   "apellidosCompletos": "Alvarado Íñiguez",
+   "cedulaIdentidad": "0199000011",
+   "correoElectronico": "paciente11@example.com",
+   "direccion": "Monay, Cuenca",
+   "estadoCivil": "Unión libre",
+   "fechaNacimiento": "1990-10-10",
+   "idPaciente": 11,
+   "nombresCompletos": "Mercedes Beatriz",
+   "numeroHistoriaClinica": "HC-00011",
+   "ocupacion": "Enfermera",
+   "seguroSalud": "IESS",
+   "sexo": "Femenino",
+   "telefono": "000 000 0011"
+  },
+  {
+   "apellidosCompletos": "Tapia Encalada",
+   "cedulaIdentidad": "0199000012",
+   "correoElectronico": "paciente12@example.com",
+   "direccion": "Sinincay, Cuenca",
+   "estadoCivil": "Casado",
+   "fechaNacimiento": "1948-06-19",
+   "idPaciente": 12,
+   "nombresCompletos": "Fausto Rodrigo",
+   "numeroHistoriaClinica": "HC-00012",
+   "ocupacion": "Agricultor jubilado",
+   "seguroSalud": "Seguro Campesino",
+   "sexo": "Masculino",
+   "telefono": "000 000 0012"
+  },
+  {
+   "apellidosCompletos": "Ríos Vázquez",
+   "cedulaIdentidad": "0199000013",
+   "correoElectronico": "paciente13@example.com",
+   "direccion": "El Vergel, Cuenca",
+   "estadoCivil": "Soltera",
+   "fechaNacimiento": "1999-01-05",
+   "idPaciente": 13,
+   "nombresCompletos": "Daniela Alejandra",
+   "numeroHistoriaClinica": "HC-00013",
+   "ocupacion": "Diseñadora",
+   "seguroSalud": "Privado",
+   "sexo": "Femenino",
+   "telefono": "000 000 0013"
+  },
+  {
+   "apellidosCompletos": "Saquicela Narváez",
+   "cedulaIdentidad": "0199000014",
+   "correoElectronico": "paciente14@example.com",
+   "direccion": "Ricaurte, Cuenca",
+   "estadoCivil": "Casado",
+   "fechaNacimiento": "1975-03-28",
+   "idPaciente": 14,
+   "nombresCompletos": "Héctor Manuel",
+   "numeroHistoriaClinica": "HC-00014",
+   "ocupacion": "Mecánico",
+   "seguroSalud": "IESS",
+   "sexo": "Masculino",
+   "telefono": "000 000 0014"
+  },
+  {
+   "apellidosCompletos": "Benítez Coronel",
+   "cedulaIdentidad": "0199000015",
+   "correoElectronico": "paciente15@example.com",
+   "direccion": "Av. Solano, Cuenca",
+   "estadoCivil": "Casada",
+   "fechaNacimiento": "1983-12-01",
+   "idPaciente": 15,
+   "nombresCompletos": "Sofía Isabel",
+   "numeroHistoriaClinica": "HC-00015",
+   "ocupacion": "Abogada",
+   "seguroSalud": "Privado",
+   "sexo": "Femenino",
+   "telefono": "000 000 0015"
+  },
+  {
+   "apellidosCompletos": "Lazo Pacheco",
+   "cedulaIdentidad": "0199000016",
+   "correoElectronico": "paciente16@example.com",
+   "direccion": "Patamarca, Cuenca",
+   "estadoCivil": "Casado",
+   "fechaNacimiento": "1968-07-15",
+   "idPaciente": 16,
+   "nombresCompletos": "Wilson Eduardo",
+   "numeroHistoriaClinica": "HC-00016",
+   "ocupacion": "Guardia de seguridad",
+   "seguroSalud": "IESS",
+   "sexo": "Masculino",
+   "telefono": "000 000 0016"
+  },
+  {
+   "apellidosCompletos": "Siguenza Pulla",
+   "cedulaIdentidad": "0199000017",
+   "correoElectronico": "paciente17@example.com",
+   "direccion": "Feria Libre, Cuenca",
+   "estadoCivil": "Casada",
+   "fechaNacimiento": "1960-02-02",
+   "idPaciente": 17,
+   "nombresCompletos": "Juana Margarita",
+   "numeroHistoriaClinica": "HC-00017",
+   "ocupacion": "Comerciante",
+   "seguroSalud": "Ninguno",
+   "sexo": "Femenino",
+   "telefono": "000 000 0017"
+  },
+  {
+   "apellidosCompletos": "Mendoza Yunga",
+   "cedulaIdentidad": "0199000018",
+   "correoElectronico": "paciente18@example.com",
+   "direccion": "Challuabamba, Cuenca",
+   "estadoCivil": "Soltero",
+   "fechaNacimiento": "2001-05-30",
+   "idPaciente": 18,
+   "nombresCompletos": "Kevin Alexander",
+   "numeroHistoriaClinica": "HC-00018",
+   "ocupacion": "Repartidor",
+   "seguroSalud": "Ninguno",
+   "sexo": "Masculino",
+   "telefono": "000 000 0018"
+  },
+  {
+   "apellidosCompletos": "Durán Avilés",
+   "cedulaIdentidad": "0199000019",
+   "correoElectronico": "paciente19@example.com",
+   "direccion": "Yanuncay, Cuenca",
+   "estadoCivil": "Casada",
+   "fechaNacimiento": "1993-11-11",
+   "idPaciente": 19,
+   "nombresCompletos": "Lorena Cecilia",
+   "numeroHistoriaClinica": "HC-00019",
+   "ocupacion": "Secretaria",
+   "seguroSalud": "IESS",
+   "sexo": "Femenino",
+   "telefono": "000 000 0019"
+  },
+  {
+   "apellidosCompletos": "Chimbo Lojano",
+   "cedulaIdentidad": "0199000020",
+   "correoElectronico": "paciente20@example.com",
+   "direccion": "Turi, Cuenca",
+   "estadoCivil": "Viudo",
+   "fechaNacimiento": "1955-09-09",
+   "idPaciente": 20,
+   "nombresCompletos": "Segundo Manuel",
+   "numeroHistoriaClinica": "HC-00020",
+   "ocupacion": "Artesano",
+   "seguroSalud": "Seguro Campesino",
+   "sexo": "Masculino",
+   "telefono": "000 000 0020"
+  }
+ ],
+ "antecedentes": [
+  {
+   "idPaciente": 1,
+   "descripcionAdicional": "Rash generalizado en 2015",
+   "enfermedadAsociada": "Penicilina",
+   "tipoAntecedente": "Alergia"
+  },
+  {
+   "idPaciente": 1,
+   "enfermedadAsociada": "Diabetes mellitus tipo 2",
+   "parentescoFamiliar": "Madre",
+   "tipoAntecedente": "Familiar"
+  },
+  {
+   "idPaciente": 2,
+   "descripcionAdicional": "Diagnosticada hace 6 años, en tratamiento irregular",
+   "enfermedadAsociada": "Hipertensión arterial",
+   "tipoAntecedente": "Patológico"
+  },
+  {
+   "idPaciente": 2,
+   "descripcionAdicional": "10 cigarrillos/día por 20 años",
+   "enfermedadAsociada": "Tabaquismo",
+   "tipoAntecedente": "Personal"
+  },
+  {
+   "idPaciente": 3,
+   "enfermedadAsociada": "Infección de vías urinarias recurrente",
+   "parentescoFamiliar": "Hermana",
+   "tipoAntecedente": "Familiar"
+  },
+  {
+   "idPaciente": 4,
+   "descripcionAdicional": "2008",
+   "enfermedadAsociada": "Apendicectomía",
+   "tipoAntecedente": "Quirúrgico"
+  },
+  {
+   "idPaciente": 5,
+   "descripcionAdicional": "Desde hace 12 años, con metformina",
+   "enfermedadAsociada": "Diabetes mellitus tipo 2",
+   "tipoAntecedente": "Patológico"
+  },
+  {
+   "idPaciente": 5,
+   "descripcionAdicional": "Levotiroxina 50 mcg",
+   "enfermedadAsociada": "Hipotiroidismo",
+   "tipoAntecedente": "Patológico"
+  },
+  {
+   "idPaciente": 6,
+   "descripcionAdicional": "Rinitis estacional",
+   "enfermedadAsociada": "Ácaros del polvo",
+   "tipoAntecedente": "Alergia"
+  },
+  {
+   "idPaciente": 7,
+   "descripcionAdicional": "2012",
+   "enfermedadAsociada": "Colecistectomía",
+   "tipoAntecedente": "Quirúrgico"
+  },
+  {
+   "idPaciente": 7,
+   "enfermedadAsociada": "Cáncer gástrico",
+   "parentescoFamiliar": "Padre",
+   "tipoAntecedente": "Familiar"
+  },
+  {
+   "idPaciente": 8,
+   "descripcionAdicional": "Sin tratamiento",
+   "enfermedadAsociada": "Dislipidemia",
+   "tipoAntecedente": "Patológico"
+  },
+  {
+   "idPaciente": 8,
+   "enfermedadAsociada": "Sedentarismo",
+   "tipoAntecedente": "Personal"
+  },
+  {
+   "idPaciente": 9,
+   "enfermedadAsociada": "Esquema de vacunación completo",
+   "tipoAntecedente": "Personal"
+  },
+  {
+   "idPaciente": 10,
+   "enfermedadAsociada": "Consumo social de alcohol",
+   "tipoAntecedente": "Personal"
+  },
+  {
+   "idPaciente": 11,
+   "enfermedadAsociada": "Migraña",
+   "parentescoFamiliar": "Madre",
+   "tipoAntecedente": "Familiar"
+  },
+  {
+   "idPaciente": 12,
+   "descripcionAdicional": "Diagnóstico hace 3 años",
+   "enfermedadAsociada": "Hiperplasia prostática benigna",
+   "tipoAntecedente": "Patológico"
+  },
+  {
+   "idPaciente": 12,
+   "descripcionAdicional": "Enalapril 20 mg",
+   "enfermedadAsociada": "Hipertensión arterial",
+   "tipoAntecedente": "Patológico"
+  },
+  {
+   "idPaciente": 13,
+   "enfermedadAsociada": "Anemia en la adolescencia",
+   "tipoAntecedente": "Personal"
+  },
+  {
+   "idPaciente": 14,
+   "descripcionAdicional": "2019",
+   "enfermedadAsociada": "Herniorrafia inguinal derecha",
+   "tipoAntecedente": "Quirúrgico"
+  },
+  {
+   "idPaciente": 15,
+   "descripcionAdicional": "Levotiroxina 75 mcg",
+   "enfermedadAsociada": "Hipotiroidismo",
+   "tipoAntecedente": "Patológico"
+  },
+  {
+   "idPaciente": 16,
+   "enfermedadAsociada": "Gota",
+   "parentescoFamiliar": "Padre",
+   "tipoAntecedente": "Familiar"
+  },
+  {
+   "idPaciente": 17,
+   "enfermedadAsociada": "Artrosis de rodillas",
+   "tipoAntecedente": "Patológico"
+  },
+  {
+   "idPaciente": 19,
+   "descripcionAdicional": "Angioedema",
+   "enfermedadAsociada": "Ibuprofeno",
+   "tipoAntecedente": "Alergia"
+  },
+  {
+   "idPaciente": 20,
+   "descripcionAdicional": "Dejó hace 5 años",
+   "enfermedadAsociada": "Exfumador",
+   "tipoAntecedente": "Personal"
+  },
+  {
+   "idPaciente": 20,
+   "descripcionAdicional": "Uso de salbutamol a demanda",
+   "enfermedadAsociada": "EPOC",
+   "tipoAntecedente": "Patológico"
+  }
+ ],
+ "consultas": [
+  {
+   "idPaciente": 1,
+   "alergiasReportadas": "Penicilina",
+   "enfermedadActual": "Cuadro de 48 horas con odinofagia intensa, fiebre no cuantificada, escalofríos y malestar general. Niega tos. Contacto con hijo con cuadro similar.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Dolor de garganta y fiebre de 2 días",
+   "notaEnfermeria": "Paciente refiere odinofagia y malestar general. Se administra paracetamol por indicación médica previa.",
+   "recomendaciones": "Abundantes líquidos, dieta blanda, reposo relativo. Acudir si presenta dificultad para tragar saliva o respirar.",
+   "revisionSistemas": "Niega disnea, dolor torácico, síntomas urinarios o gastrointestinales.",
+   "controlDias": 5,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 20,
+    "grupoSanguineo": "O+",
+    "pesoKg": 62.5,
+    "presionArterial": "110/70",
+    "pulso": 98,
+    "saturacionOxigeno": 97,
+    "tallaCm": 158,
+    "temperatura": 38.6
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Adenopatías submandibulares dolorosas bilaterales.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Amígdalas hipertróficas grado II, eritematosas, con exudado blanquecino.",
+     "regionAnatomica": "Orofaringe"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "J03.9",
+      "idCie10": 2954,
+      "nombreEnfermedad": "AMIGDALITIS AGUDA, NO ESPECIFICADA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Amigdalitis aguda de probable etiología bacteriana; alérgica a penicilina.",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "3",
+     "concentracion": "500 mg",
+     "dosis": "1 tableta",
+     "duracion": "3 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "Tomar 1 hora antes de las comidas.",
+     "nombreMedicamento": "Azitromicina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "15",
+     "concentracion": "500 mg",
+     "dosis": "1 tableta",
+     "duracion": "5 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 8 horas",
+     "indicacionesDosis": "Si temperatura mayor a 38 °C o dolor.",
+     "nombreMedicamento": "Paracetamol",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": []
+  },
+  {
+   "idPaciente": 2,
+   "alergiasReportadas": "Ninguna conocida",
+   "enfermedadActual": "Paciente hipertenso conocido que suspendió enalapril hace 2 semanas por olvido. Refiere cefalea occipital opresiva leve, matutina. Niega alteraciones visuales o dolor torácico.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Control de presión arterial y cefalea",
+   "notaEnfermeria": "Se toma PA en ambos brazos en reposo de 5 minutos. Refiere haber suspendido medicación hace 2 semanas.",
+   "recomendaciones": "Dieta hiposódica, caminata 30 minutos diarios, cese del tabaco. Registro de PA en casa.",
+   "revisionSistemas": "Niega disnea, palpitaciones, edema, déficit neurológico.",
+   "controlDias": 15,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 18,
+    "grupoSanguineo": "A+",
+    "pesoKg": 88.4,
+    "presionArterial": "158/96",
+    "pulso": 82,
+    "saturacionOxigeno": 96,
+    "tallaCm": 170,
+    "temperatura": 36.7
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, R2 aumentado en foco aórtico, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Cruces arteriovenosos leves, sin hemorragias ni exudados.",
+     "regionAnatomica": "Fondo de ojo"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "I10",
+      "idCie10": 1875,
+      "nombreEnfermedad": "HIPERTENSION ESENCIAL (PRIMARIA)"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Hipertensión arterial esencial no controlada por abandono terapéutico.",
+     "tipoDiagnostico": "Definitivo"
+    },
+    {
+     "catalogoCie10": {
+      "codigoCie": "Z72.0",
+      "idCie10": 9524,
+      "nombreEnfermedad": "PROBLEMAS RELACIONADOS CON EL USO DEL TABACO"
+     },
+     "condicionDiagnostico": "Secundario",
+     "descripcionClinica": "Tabaquismo activo.",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "60",
+     "concentracion": "50 mg",
+     "dosis": "1 tableta",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 12 horas",
+     "indicacionesDosis": "Tomar todos los días a la misma hora; no suspender.",
+     "nombreMedicamento": "Losartán",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "30",
+     "concentracion": "5 mg",
+     "dosis": "1 tableta",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "En la mañana.",
+     "nombreMedicamento": "Amlodipino",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Glucosa, creatinina, perfil lipídico, ácido úrico",
+     "estado": "Resultado",
+     "indicacion": "En ayunas de 8 horas",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio",
+     "resultado": "Glucosa 104 mg/dL, creatinina 0,9 mg/dL, colesterol total 221 mg/dL, LDL 146 mg/dL, ácido úrico 6,8 mg/dL."
+    },
+    {
+     "descripcion": "Electrocardiograma de 12 derivaciones",
+     "estado": "Solicitada",
+     "indicacion": "Valoración de daño de órgano blanco",
+     "prioridad": "Rutina",
+     "tipo": "Procedimiento"
+    }
+   ]
+  },
+  {
+   "idPaciente": 3,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Disuria, polaquiuria y tenesmo vesical de 3 días. Niega fiebre, dolor lumbar o flujo vaginal. FUM hace 14 días, ciclos regulares.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Ardor al orinar y orina frecuente",
+   "notaEnfermeria": "Paciente refiere disuria de 3 días. FUM hace 2 semanas.",
+   "recomendaciones": "Ingesta de 2 litros de agua al día, no retener la orina.",
+   "revisionSistemas": "Sin náusea ni vómito, sin síntomas respiratorios.",
+   "controlDias": 7,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "O+",
+    "pesoKg": 56,
+    "presionArterial": "108/68",
+    "pulso": 84,
+    "saturacionOxigeno": 99,
+    "tallaCm": 162,
+    "temperatura": 37.2
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, dolor leve a la palpación en hipogastrio, sin defensa.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Negativa bilateral.",
+     "regionAnatomica": "Puño percusión"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "N30.0",
+      "idCie10": 5631,
+      "nombreEnfermedad": "CISTITIS AGUDA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Cistitis aguda no complicada.",
+     "tipoDiagnostico": "Presuntivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "10",
+     "concentracion": "100 mg",
+     "dosis": "1 cápsula",
+     "duracion": "5 días",
+     "formaFarmaceutica": "Cápsula",
+     "frecuencia": "Cada 12 horas",
+     "indicacionesDosis": "Tomar con alimentos.",
+     "nombreMedicamento": "Nitrofurantoína",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "6",
+     "concentracion": "100 mg",
+     "dosis": "1 tableta",
+     "duracion": "2 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 8 horas",
+     "indicacionesDosis": "La orina puede teñirse de color naranja.",
+     "nombreMedicamento": "Fenazopiridina",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Elemental y microscópico de orina, urocultivo",
+     "estado": "Solicitada",
+     "indicacion": "Muestra de primera orina de la mañana",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio"
+    }
+   ]
+  },
+  {
+   "idPaciente": 4,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Dolor lumbar bajo de inicio súbito hace 2 días al levantar sacos de cemento. No irradiado, empeora con flexión. Niega parestesias, pérdida de fuerza o alteración de esfínteres.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Dolor lumbar tras levantar peso",
+   "notaEnfermeria": "Ingresa caminando con dificultad, dolor 7/10.",
+   "recomendaciones": "Calor local 20 minutos 3 veces al día, evitar cargar peso por 1 semana, mantener actividad ligera.",
+   "revisionSistemas": "Sin fiebre, sin síntomas urinarios.",
+   "controlDias": 10,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 18,
+    "grupoSanguineo": "B+",
+    "pesoKg": 79,
+    "presionArterial": "126/82",
+    "pulso": 88,
+    "saturacionOxigeno": 97,
+    "tallaCm": 168,
+    "temperatura": 36.5
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Contractura paravertebral lumbar bilateral, dolor a la palpación L4-L5. Lasègue negativo. Fuerza y reflejos conservados.",
+     "regionAnatomica": "Columna lumbar"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "M54.5",
+      "idCie10": 4460,
+      "nombreEnfermedad": "LUMBAGO NO ESPECIFICADO"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Lumbalgia mecánica aguda sin signos de alarma.",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "15",
+     "concentracion": "400 mg",
+     "dosis": "1 tableta",
+     "duracion": "5 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 8 horas",
+     "indicacionesDosis": "Tomar después de las comidas.",
+     "nombreMedicamento": "Ibuprofeno",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "5",
+     "concentracion": "10 mg",
+     "dosis": "1 tableta",
+     "duracion": "5 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas por la noche",
+     "indicacionesDosis": "Puede causar somnolencia; no conducir.",
+     "nombreMedicamento": "Ciclobenzaprina",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": []
+  },
+  {
+   "idPaciente": 5,
+   "alergiasReportadas": "Sulfas",
+   "enfermedadActual": "Diabética de 12 años de evolución en tratamiento con metformina 850 mg cada 12 horas. Refiere poliuria y nicturia. Última HbA1c hace 8 meses de 8.4 %.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Control de diabetes",
+   "notaEnfermeria": "Glucemia capilar en ayunas: 182 mg/dL.",
+   "recomendaciones": "Dieta para diabético, fraccionar comidas, caminata diaria, revisión diaria de pies.",
+   "revisionSistemas": "Niega dolor torácico, parestesias en pies, alteraciones visuales recientes.",
+   "controlDias": 30,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "O+",
+    "pesoKg": 71.2,
+    "presionArterial": "132/80",
+    "pulso": 76,
+    "saturacionOxigeno": 96,
+    "tallaCm": 150,
+    "temperatura": 36.4
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Pulsos pedios presentes, monofilamento con sensibilidad conservada, sin úlceras.",
+     "regionAnatomica": "Extremidades"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "E11",
+      "idCie10": 1132,
+      "nombreEnfermedad": "DIABETES MELITUS NO INSULINODEPENDIENTE"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Diabetes mellitus tipo 2 con control metabólico inadecuado.",
+     "tipoDiagnostico": "Definitivo"
+    },
+    {
+     "catalogoCie10": {
+      "codigoCie": "E03.9",
+      "idCie10": 1102,
+      "nombreEnfermedad": "HIPOTIROIDISMO, NO ESPECIFICADO"
+     },
+     "condicionDiagnostico": "Secundario",
+     "descripcionClinica": "Hipotiroidismo en tratamiento.",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "60",
+     "concentracion": "850 mg",
+     "dosis": "1 tableta",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 12 horas",
+     "indicacionesDosis": "Con desayuno y merienda.",
+     "nombreMedicamento": "Metformina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "30",
+     "concentracion": "100 mg",
+     "dosis": "1 tableta",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "Con o sin alimentos, a la misma hora cada día.",
+     "nombreMedicamento": "Sitagliptina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "30",
+     "concentracion": "50 mcg",
+     "dosis": "1 tableta",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "En ayunas, 30 minutos antes del desayuno.",
+     "nombreMedicamento": "Levotiroxina",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "HbA1c, glucosa en ayunas, creatinina, microalbuminuria, TSH",
+     "estado": "Solicitada",
+     "indicacion": "Ayuno de 8 horas",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio"
+    },
+    {
+     "descripcion": "Oftalmología: fondo de ojo",
+     "estado": "Solicitada",
+     "indicacion": "Tamizaje de retinopatía diabética",
+     "prioridad": "Rutina",
+     "tipo": "Interconsulta"
+    }
+   ]
+  },
+  {
+   "idPaciente": 6,
+   "alergiasReportadas": "Ácaros",
+   "enfermedadActual": "Rinorrea hialina, estornudos en salva y prurito nasal y ocular de 1 semana, predominio matutino. Antecedente de cuadros similares cada año.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Estornudos y congestión nasal",
+   "notaEnfermeria": "Refiere rinorrea hialina de 1 semana.",
+   "recomendaciones": "Evitar polvo, lavar ropa de cama con agua caliente semanalmente.",
+   "revisionSistemas": "Sin fiebre ni disnea.",
+   "controlDias": 30,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "A-",
+    "pesoKg": 70,
+    "presionArterial": "118/72",
+    "pulso": 72,
+    "saturacionOxigeno": 99,
+    "tallaCm": 176,
+    "temperatura": 36.6
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Conjuntivas levemente hiperémicas.",
+     "regionAnatomica": "Ojos"
+    },
+    {
+     "hallazgos": "Cornetes pálidos y edematosos, rinorrea hialina.",
+     "regionAnatomica": "Nariz"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "J30.4",
+      "idCie10": 1906,
+      "nombreEnfermedad": "RINITIS ALERGICA, NO ESPECIFIICADA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Rinitis alérgica persistente.",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "14",
+     "concentracion": "10 mg",
+     "dosis": "1 tableta",
+     "duracion": "14 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "Por la noche.",
+     "nombreMedicamento": "Loratadina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "1",
+     "concentracion": "50 mcg/dosis",
+     "dosis": "2 inhalaciones por fosa",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Suspensión nasal",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "Agitar antes de usar.",
+     "nombreMedicamento": "Mometasona",
+     "via": "Nasal"
+    }
+   ],
+   "ordenes": []
+  },
+  {
+   "idPaciente": 7,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Epigastralgia urente de 1 mes, empeora con ayuno y comidas condimentadas, pirosis nocturna. Niega melenas, pérdida de peso o vómitos.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Ardor en la boca del estómago",
+   "notaEnfermeria": "Refiere epigastralgia postprandial.",
+   "recomendaciones": "Evitar irritantes, café y alcohol; cenar 3 horas antes de acostarse; elevar cabecera.",
+   "revisionSistemas": "Sin disfagia, sin alteración del hábito intestinal.",
+   "controlDias": 21,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "O+",
+    "pesoKg": 68,
+    "presionArterial": "120/76",
+    "pulso": 74,
+    "saturacionOxigeno": 98,
+    "tallaCm": 155,
+    "temperatura": 36.5
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, dolor leve a la palpación profunda en epigastrio, sin masas ni visceromegalias.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "K29.7",
+      "idCie10": 3621,
+      "nombreEnfermedad": "GASTRITIS, NO ESPECIFICADA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Gastritis no especificada.",
+     "tipoDiagnostico": "Presuntivo"
+    },
+    {
+     "catalogoCie10": {
+      "codigoCie": "K21.9",
+      "idCie10": 3596,
+      "nombreEnfermedad": "ENFERMEDAD DEL REFLUJO GASTROESOFAGICO SIN ESOFAGITIS"
+     },
+     "condicionDiagnostico": "Secundario",
+     "descripcionClinica": "Enfermedad por reflujo gastroesofágico.",
+     "tipoDiagnostico": "Presuntivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "28",
+     "concentracion": "20 mg",
+     "dosis": "1 cápsula",
+     "duracion": "28 días",
+     "formaFarmaceutica": "Cápsula",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "En ayunas, 30 minutos antes del desayuno.",
+     "nombreMedicamento": "Omeprazol",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Antígeno de Helicobacter pylori en heces",
+     "estado": "Solicitada",
+     "indicacion": "Por antecedente familiar de cáncer gástrico",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio"
+    },
+    {
+     "descripcion": "Gastroenterología: endoscopia digestiva alta",
+     "estado": "Solicitada",
+     "indicacion": "Antecedente familiar de cáncer gástrico",
+     "prioridad": "Rutina",
+     "tipo": "Interconsulta"
+    }
+   ]
+  },
+  {
+   "idPaciente": 8,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Acude con exámenes: colesterol total 268 mg/dL, LDL 182 mg/dL, HDL 38 mg/dL, triglicéridos 240 mg/dL. Asintomático.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Resultados de laboratorio: colesterol alto",
+   "notaEnfermeria": "Trae exámenes de hace una semana.",
+   "recomendaciones": "Dieta baja en grasas saturadas, actividad física 150 minutos/semana, meta de reducir 5 % del peso.",
+   "revisionSistemas": "Niega dolor torácico o claudicación.",
+   "controlDias": 90,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "O+",
+    "pesoKg": 92,
+    "presionArterial": "134/86",
+    "pulso": 78,
+    "saturacionOxigeno": 97,
+    "tallaCm": 169,
+    "temperatura": 36.6
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Globoso por panículo adiposo, blando, no doloroso.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "106 cm.",
+     "regionAnatomica": "Perímetro abdominal"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "E78.2",
+      "idCie10": 665,
+      "nombreEnfermedad": "HIPERLIPIDEMIA MIXTA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Hiperlipidemia mixta.",
+     "tipoDiagnostico": "Definitivo"
+    },
+    {
+     "catalogoCie10": {
+      "codigoCie": "E66.9",
+      "idCie10": 1307,
+      "nombreEnfermedad": "OBESIDAD, NO ESPECIFICADA"
+     },
+     "condicionDiagnostico": "Secundario",
+     "descripcionClinica": "Obesidad grado I (IMC 32.2).",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "90",
+     "concentracion": "20 mg",
+     "dosis": "1 tableta",
+     "duracion": "90 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas por la noche",
+     "indicacionesDosis": "Reportar dolor muscular.",
+     "nombreMedicamento": "Atorvastatina",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Perfil lipídico, TGO, TGP, CPK",
+     "estado": "Solicitada",
+     "indicacion": "Control a los 3 meses",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio"
+    }
+   ]
+  },
+  {
+   "idPaciente": 9,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Adolescente con 6 deposiciones líquidas sin moco ni sangre y 3 vómitos alimentarios desde hace 24 horas, tras comer en la calle. Dolor abdominal tipo cólico.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Diarrea y vómitos desde ayer",
+   "notaEnfermeria": "Acompañada por su madre. 6 deposiciones líquidas y 3 vómitos.",
+   "recomendaciones": "Dieta astringente, lavado de manos. Acudir si hay sangre en heces, somnolencia o no tolera líquidos.",
+   "revisionSistemas": "Diuresis conservada pero disminuida.",
+   "controlDias": 3,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 20,
+    "grupoSanguineo": "O+",
+    "pesoKg": 42,
+    "presionArterial": "100/64",
+    "pulso": 104,
+    "saturacionOxigeno": 98,
+    "tallaCm": 152,
+    "temperatura": 37.8
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Mucosa oral semihúmeda, ojos no hundidos.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, RHA aumentados, dolor difuso leve, sin signos peritoneales.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "A09",
+      "idCie10": 9131,
+      "nombreEnfermedad": "DIARREA Y GASTROENTERITIS DE PRESUNTO ORIGEN"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Gastroenteritis aguda de probable origen infeccioso, deshidratación leve.",
+     "tipoDiagnostico": "Presuntivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "6",
+     "concentracion": "20.5 g",
+     "dosis": "1 sobre en 1 litro de agua",
+     "duracion": "3 días",
+     "formaFarmaceutica": "Polvo para solución oral",
+     "frecuencia": "A libre demanda",
+     "indicacionesDosis": "Tomar tras cada deposición líquida.",
+     "nombreMedicamento": "Sales de rehidratación oral",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "4",
+     "concentracion": "4 mg",
+     "dosis": "1 tableta",
+     "duracion": "2 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 8 horas si vómito",
+     "indicacionesDosis": "Disolver en la boca.",
+     "nombreMedicamento": "Ondansetrón",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "1",
+     "concentracion": "20 mg/5 mL",
+     "dosis": "5 mL",
+     "duracion": "10 días",
+     "formaFarmaceutica": "Jarabe",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "5 mL vía oral cada 24 horas por 10 días",
+     "nombreMedicamento": "Zinc",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": []
+  },
+  {
+   "idPaciente": 10,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Tos productiva con esputo amarillento de 5 días, fiebre de 38.5 °C, dolor pleurítico en hemitórax derecho y astenia.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Tos con flema y fiebre",
+   "notaEnfermeria": "Tos productiva de 5 días.",
+   "recomendaciones": "Reposo, hidratación. Acudir a emergencia si la saturación baja o aumenta la dificultad para respirar.",
+   "revisionSistemas": "Disnea a medianos esfuerzos.",
+   "controlDias": 3,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 22,
+    "grupoSanguineo": "B-",
+    "pesoKg": 80,
+    "presionArterial": "122/78",
+    "pulso": 96,
+    "saturacionOxigeno": 94,
+    "tallaCm": 178,
+    "temperatura": 38.2
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Matidez y estertores crepitantes en base pulmonar derecha, broncofonía aumentada.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "J18.9",
+      "idCie10": 3150,
+      "nombreEnfermedad": "NEUMONIA, NO ESPECIFICADA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Neumonía adquirida en la comunidad, CURB-65 de 0, manejo ambulatorio.",
+     "tipoDiagnostico": "Presuntivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "42",
+     "concentracion": "500 mg",
+     "dosis": "2 cápsulas",
+     "duracion": "7 días",
+     "formaFarmaceutica": "Cápsula",
+     "frecuencia": "Cada 8 horas",
+     "indicacionesDosis": "Completar el tratamiento.",
+     "nombreMedicamento": "Amoxicilina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "14",
+     "concentracion": "500 mg",
+     "dosis": "1 tableta",
+     "duracion": "7 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 12 horas",
+     "indicacionesDosis": "1 tableta vía oral cada 12 horas por 7 días",
+     "nombreMedicamento": "Claritromicina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "30",
+     "concentracion": "500 mg",
+     "dosis": "2 tabletas",
+     "duracion": "5 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 8 horas",
+     "indicacionesDosis": "Si fiebre.",
+     "nombreMedicamento": "Paracetamol",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Radiografía de tórax PA y lateral",
+     "estado": "Solicitada",
+     "indicacion": "Confirmar consolidación",
+     "prioridad": "Urgente",
+     "tipo": "Imagen"
+    },
+    {
+     "descripcion": "Biometría hemática, PCR",
+     "estado": "Solicitada",
+     "prioridad": "Urgente",
+     "tipo": "Laboratorio"
+    }
+   ]
+  },
+  {
+   "idPaciente": 11,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Cefalea hemicraneal izquierda pulsátil de 8 horas, intensidad 8/10, con náusea, fotofobia y fonofobia. Episodios similares 2 veces al mes. Precedida de destellos visuales.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Dolor de cabeza intenso con náusea",
+   "notaEnfermeria": "Refiere fotofobia. Se atenúa la luz del consultorio.",
+   "recomendaciones": "Diario de cefaleas, dormir 7-8 horas, evitar ayunos prolongados.",
+   "revisionSistemas": "Niega fiebre, rigidez de nuca, déficit motor.",
+   "controlDias": 30,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "A+",
+    "pesoKg": 60,
+    "presionArterial": "116/74",
+    "pulso": 80,
+    "saturacionOxigeno": 99,
+    "tallaCm": 165,
+    "temperatura": 36.6
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Consciente, orientada, pares craneales normales, sin signos meníngeos, fuerza y sensibilidad conservadas.",
+     "regionAnatomica": "Neurológico"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "G43.1",
+      "idCie10": 1646,
+      "nombreEnfermedad": "MIGRAÑA CON AURA (MIGRAÑA CLASICA)"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Migraña con aura.",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "6",
+     "concentracion": "550 mg",
+     "dosis": "1 tableta",
+     "duracion": "3 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Al inicio del dolor, repetir en 12 horas",
+     "indicacionesDosis": "No más de 2 tabletas al día.",
+     "nombreMedicamento": "Naproxeno",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "6",
+     "concentracion": "10 mg",
+     "dosis": "1 tableta",
+     "duracion": "2 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 8 horas si náusea",
+     "indicacionesDosis": "1 tableta vía oral cada 8 horas si náusea por 2 días",
+     "nombreMedicamento": "Metoclopramida",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "120",
+     "concentracion": "40 mg",
+     "dosis": "1 tableta",
+     "duracion": "60 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 12 horas",
+     "indicacionesDosis": "Profilaxis. No suspender bruscamente.",
+     "nombreMedicamento": "Propranolol",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": []
+  },
+  {
+   "idPaciente": 12,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Chorro miccional débil, goteo terminal y nicturia de 4 episodios. Progresivo en los últimos 6 meses. Niega hematuria o fiebre.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Dificultad para orinar y se levanta varias veces en la noche",
+   "notaEnfermeria": "Refiere nicturia de 4 veces.",
+   "recomendaciones": "Reducir líquidos después de las 18:00, evitar café y alcohol en la noche.",
+   "revisionSistemas": "IPSS de 19 (moderado-severo).",
+   "controlDias": 30,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "O+",
+    "pesoKg": 66,
+    "presionArterial": "138/84",
+    "pulso": 70,
+    "saturacionOxigeno": 96,
+    "tallaCm": 160,
+    "temperatura": 36.3
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, sin globo vesical.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Próstata aumentada de tamaño grado II, superficie lisa, consistencia elástica, no dolorosa.",
+     "regionAnatomica": "Tacto rectal"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "N40",
+      "idCie10": 5682,
+      "nombreEnfermedad": "HIPERPLASIA DE LA PROSTATA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Hiperplasia prostática benigna sintomática.",
+     "tipoDiagnostico": "Definitivo"
+    },
+    {
+     "catalogoCie10": {
+      "codigoCie": "I10",
+      "idCie10": 1875,
+      "nombreEnfermedad": "HIPERTENSION ESENCIAL (PRIMARIA)"
+     },
+     "condicionDiagnostico": "Secundario",
+     "descripcionClinica": "Hipertensión arterial controlada.",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "30",
+     "concentracion": "0.4 mg",
+     "dosis": "1 cápsula",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Cápsula",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "Tomar después de la merienda. Levantarse despacio.",
+     "nombreMedicamento": "Tamsulosina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "30",
+     "concentracion": "20 mg",
+     "dosis": "1 tableta",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "1 tableta vía oral cada 24 horas por 30 días",
+     "nombreMedicamento": "Enalapril",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Antígeno prostático específico (PSA) total y libre, creatinina",
+     "estado": "Solicitada",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio"
+    },
+    {
+     "descripcion": "Ecografía renal y vesicoprostática con residuo posmiccional",
+     "estado": "Solicitada",
+     "prioridad": "Rutina",
+     "tipo": "Imagen"
+    }
+   ]
+  },
+  {
+   "idPaciente": 13,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Astenia, fatiga fácil, mareos al ponerse de pie y caída de cabello de 1 mes. Menstruaciones abundantes de 7 días. Dieta vegetariana desde hace 1 año.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Cansancio y mareos desde hace un mes",
+   "notaEnfermeria": "Se observa palidez. Menstruaciones abundantes.",
+   "recomendaciones": "Dieta rica en hierro y vitamina C; considerar suplemento de B12 por dieta vegetariana.",
+   "revisionSistemas": "Sin sangrado digestivo.",
+   "controlDias": 30,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "O-",
+    "pesoKg": 52,
+    "presionArterial": "98/62",
+    "pulso": 96,
+    "saturacionOxigeno": 99,
+    "tallaCm": 160,
+    "temperatura": 36.4
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Palidez de piel y conjuntivas.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos rítmicos, soplo sistólico funcional grado I/VI en foco pulmonar.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "D50.9",
+      "idCie10": 459,
+      "nombreEnfermedad": "ANEMIA POR DEFICIENCIA DE HIERRO SIN OTRA ESPECIFICACION"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Anemia ferropénica probable por pérdidas menstruales y baja ingesta.",
+     "tipoDiagnostico": "Presuntivo"
+    },
+    {
+     "catalogoCie10": {
+      "codigoCie": "N92.0",
+      "idCie10": 3849,
+      "nombreEnfermedad": "MENSTRUACION EXCESIVA Y FRECUENTE CON CICLO REGULAR"
+     },
+     "condicionDiagnostico": "Secundario",
+     "descripcionClinica": "Menstruación excesiva.",
+     "tipoDiagnostico": "Presuntivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "90",
+     "concentracion": "300 mg",
+     "dosis": "1 tableta",
+     "duracion": "90 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "Con jugo de naranja, lejos de lácteos y café.",
+     "nombreMedicamento": "Sulfato ferroso",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "90",
+     "concentracion": "1 mg",
+     "dosis": "1 tableta",
+     "duracion": "90 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "1 tableta vía oral cada 24 horas por 90 días",
+     "nombreMedicamento": "Ácido fólico",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Biometría hemática, ferritina, hierro sérico, transferrina",
+     "estado": "Solicitada",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio"
+    },
+    {
+     "descripcion": "Ginecología",
+     "estado": "Solicitada",
+     "indicacion": "Valoración de sangrado menstrual abundante",
+     "prioridad": "Rutina",
+     "tipo": "Interconsulta"
+    }
+   ]
+  },
+  {
+   "idPaciente": 14,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Herida cortante en palma de mano izquierda hace 2 horas con lámina metálica oxidada en el taller. Sangrado controlado con presión.",
+   "estadoConsulta": "Firmada",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Herida en la mano con un metal",
+   "notaEnfermeria": "Herida de 3 cm en palma izquierda. Se lava con solución salina. Última vacuna antitetánica hace más de 10 años.",
+   "recomendaciones": "Mantener la herida limpia y seca, curación cada 48 horas. Acudir si hay enrojecimiento, pus o fiebre.",
+   "revisionSistemas": "Sin otras lesiones.",
+   "controlDias": 10,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "A+",
+    "pesoKg": 77,
+    "presionArterial": "124/80",
+    "pulso": 86,
+    "saturacionOxigeno": 98,
+    "tallaCm": 172,
+    "temperatura": 36.6
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Herida lineal de 3 cm en eminencia tenar, bordes regulares, sin compromiso tendinoso; flexoextensión y sensibilidad de dedos conservadas.",
+     "regionAnatomica": "Mano izquierda"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "S61.8",
+      "idCie10": 7562,
+      "nombreEnfermedad": "HERIDA DE OTRAS PARTES DE LA MUÑECA Y DE LA MANO"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Herida de la mano sin compromiso de estructuras profundas.",
+     "tipoDiagnostico": "Definitivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "20",
+     "concentracion": "500 mg",
+     "dosis": "1 cápsula",
+     "duracion": "5 días",
+     "formaFarmaceutica": "Cápsula",
+     "frecuencia": "Cada 6 horas",
+     "indicacionesDosis": "Herida con material contaminado.",
+     "nombreMedicamento": "Cefalexina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "9",
+     "concentracion": "400 mg",
+     "dosis": "1 tableta",
+     "duracion": "3 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 8 horas",
+     "indicacionesDosis": "Después de las comidas.",
+     "nombreMedicamento": "Ibuprofeno",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Sutura de herida con nylon 4-0 (4 puntos) y vacuna dT",
+     "estado": "Solicitada",
+     "indicacion": "Retirar puntos en 10 días",
+     "prioridad": "Urgente",
+     "tipo": "Procedimiento"
+    }
+   ]
+  },
+  {
+   "idPaciente": 15,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Insomnio de conciliación, preocupación excesiva, tensión muscular e irritabilidad de 2 meses por sobrecarga laboral. Niega ideación suicida.",
+   "estadoConsulta": "Borrador",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Ansiedad y dificultad para dormir",
+   "notaEnfermeria": "Refiere insomnio de conciliación de 2 meses.",
+   "recomendaciones": "Higiene del sueño, ejercicio aeróbico, técnicas de respiración.",
+   "revisionSistemas": "Palpitaciones ocasionales.",
+   "controlDias": 30,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 18,
+    "grupoSanguineo": "B+",
+    "pesoKg": 63,
+    "presionArterial": "124/78",
+    "pulso": 92,
+    "saturacionOxigeno": 99,
+    "tallaCm": 164,
+    "temperatura": 36.5
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Tiroides no palpable, sin nódulos.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Ansiosa, lúcida, orientada, discurso coherente, sin ideación autolítica.",
+     "regionAnatomica": "Mental"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "F41.1",
+      "idCie10": 724,
+      "nombreEnfermedad": "TRASTORNO DE ANSIEDAD GENERALIZADA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Trastorno de ansiedad generalizada.",
+     "tipoDiagnostico": "Presuntivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "15",
+     "concentracion": "50 mg",
+     "dosis": "1/2 tableta",
+     "duracion": "30 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 24 horas",
+     "indicacionesDosis": "Primera semana media tableta, luego 1 tableta.",
+     "nombreMedicamento": "Sertralina",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "TSH, T4 libre",
+     "estado": "Solicitada",
+     "indicacion": "Descartar descompensación tiroidea",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio"
+    },
+    {
+     "descripcion": "Psicología clínica",
+     "estado": "Solicitada",
+     "indicacion": "Terapia cognitivo-conductual",
+     "prioridad": "Rutina",
+     "tipo": "Interconsulta"
+    }
+   ]
+  },
+  {
+   "idPaciente": 16,
+   "alergiasReportadas": "Ninguna",
+   "enfermedadActual": "Dolor intenso de inicio nocturno en primera articulación metatarsofalángica derecha, con rubor y calor, tras una reunión con consumo de carne y cerveza.",
+   "estadoConsulta": "Borrador",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Dolor e hinchazón en el dedo gordo del pie",
+   "notaEnfermeria": "No puede apoyar el pie derecho.",
+   "recomendaciones": "Reposo del pie, hielo local, evitar carnes rojas, mariscos y alcohol.",
+   "revisionSistemas": "Sin otras articulaciones afectadas.",
+   "controlDias": 14,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 18,
+    "grupoSanguineo": "O+",
+    "pesoKg": 86,
+    "presionArterial": "136/88",
+    "pulso": 90,
+    "saturacionOxigeno": 97,
+    "tallaCm": 167,
+    "temperatura": 37.4
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Primera MTF eritematosa, caliente, edematosa y muy dolorosa a la movilización.",
+     "regionAnatomica": "Pie derecho"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "M10.0",
+      "idCie10": 4188,
+      "nombreEnfermedad": "GOTA IDIOPATICA"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Ataque agudo de gota (podagra).",
+     "tipoDiagnostico": "Presuntivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "14",
+     "concentracion": "0.5 mg",
+     "dosis": "1 tableta",
+     "duracion": "7 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 12 horas",
+     "indicacionesDosis": "Suspender si hay diarrea.",
+     "nombreMedicamento": "Colchicina",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "10",
+     "concentracion": "500 mg",
+     "dosis": "1 tableta",
+     "duracion": "5 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 12 horas",
+     "indicacionesDosis": "Con alimentos.",
+     "nombreMedicamento": "Naproxeno",
+     "via": "Oral"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Ácido úrico, creatinina, biometría hemática",
+     "estado": "Solicitada",
+     "prioridad": "Rutina",
+     "tipo": "Laboratorio"
+    }
+   ]
+  },
+  {
+   "idPaciente": 17,
+   "alergiasReportadas": "AINES (dispepsia)",
+   "enfermedadActual": "Gonalgia bilateral mecánica de 2 años, rigidez matutina menor a 30 minutos, empeora al subir gradas.",
+   "estadoConsulta": "Borrador",
+   "evolucion": "Paciente en condición estable, se explica diagnóstico y plan; comprende y acepta indicaciones.",
+   "motivoConsulta": "Dolor de rodillas al caminar",
+   "notaEnfermeria": "Camina con apoyo de bastón.",
+   "recomendaciones": "Bajar de peso, evitar gradas, ejercicios de bajo impacto.",
+   "revisionSistemas": "Sin fiebre ni otras articulaciones inflamadas.",
+   "controlDias": 30,
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "A+",
+    "pesoKg": 78,
+    "presionArterial": "130/82",
+    "pulso": 74,
+    "saturacionOxigeno": 97,
+    "tallaCm": 152,
+    "temperatura": 36.5
+   },
+   "examenFisico": [
+    {
+     "hallazgos": "Normocefálica, sin lesiones.",
+     "regionAnatomica": "Cabeza"
+    },
+    {
+     "hallazgos": "Móvil, sin adenopatías ni masas.",
+     "regionAnatomica": "Cuello"
+    },
+    {
+     "hallazgos": "Simétrico, murmullo vesicular conservado, sin ruidos agregados.",
+     "regionAnatomica": "Tórax"
+    },
+    {
+     "hallazgos": "Ruidos cardíacos rítmicos, sin soplos.",
+     "regionAnatomica": "Corazón"
+    },
+    {
+     "hallazgos": "Blando, depresible, no doloroso, RHA presentes.",
+     "regionAnatomica": "Abdomen"
+    },
+    {
+     "hallazgos": "Simétricas, sin edema, pulsos distales presentes.",
+     "regionAnatomica": "Extremidades"
+    },
+    {
+     "hallazgos": "Crepitación bilateral a la flexoextensión, sin derrame, genu varo leve.",
+     "regionAnatomica": "Rodillas"
+    }
+   ],
+   "diagnosticos": [
+    {
+     "catalogoCie10": {
+      "codigoCie": "M17.0",
+      "idCie10": 4241,
+      "nombreEnfermedad": "GONARTROSIS PRIMARIA, BILATERAL"
+     },
+     "condicionDiagnostico": "Principal",
+     "descripcionClinica": "Gonartrosis primaria bilateral.",
+     "tipoDiagnostico": "Presuntivo"
+    }
+   ],
+   "tratamientos": [
+    {
+     "cantidad": "90",
+     "concentracion": "500 mg",
+     "dosis": "2 tabletas",
+     "duracion": "15 días",
+     "formaFarmaceutica": "Tableta",
+     "frecuencia": "Cada 8 horas",
+     "indicacionesDosis": "No exceder 3 gramos al día.",
+     "nombreMedicamento": "Paracetamol",
+     "via": "Oral"
+    },
+    {
+     "cantidad": "1",
+     "concentracion": "1 %",
+     "dosis": "Aplicación local",
+     "duracion": "15 días",
+     "formaFarmaceutica": "Gel",
+     "frecuencia": "Cada 8 horas",
+     "indicacionesDosis": "Frotar suavemente sobre las rodillas.",
+     "nombreMedicamento": "Diclofenaco",
+     "via": "Tópica"
+    }
+   ],
+   "ordenes": [
+    {
+     "descripcion": "Radiografía de rodillas AP y lateral en carga",
+     "estado": "Solicitada",
+     "prioridad": "Rutina",
+     "tipo": "Imagen"
+    },
+    {
+     "descripcion": "Fisioterapia",
+     "estado": "Solicitada",
+     "indicacion": "Fortalecimiento de cuádriceps",
+     "prioridad": "Rutina",
+     "tipo": "Interconsulta"
+    }
+   ]
+  },
+  {
+   "idPaciente": 18,
+   "alergiasReportadas": "Ninguna",
+   "estadoConsulta": "Triaje",
+   "motivoConsulta": "Torcedura de tobillo jugando fútbol",
+   "notaEnfermeria": "Tobillo derecho inflamado. Se coloca hielo en sala de espera.",
+   "signosVitales": {
+    "frecuenciaRespiratoria": 16,
+    "grupoSanguineo": "O+",
+    "pesoKg": 68,
+    "presionArterial": "120/76",
+    "pulso": 84,
+    "saturacionOxigeno": 99,
+    "tallaCm": 174,
+    "temperatura": 36.6
+   },
+   "examenFisico": [],
+   "diagnosticos": [],
+   "tratamientos": [],
+   "ordenes": []
+  },
+  {
+   "idPaciente": 19,
+   "alergiasReportadas": "Ibuprofeno",
+   "estadoConsulta": "Triaje",
+   "motivoConsulta": "Picazón y ronchas en la piel",
+   "notaEnfermeria": "Lesiones habonosas en tronco y brazos desde esta mañana. Sin dificultad respiratoria.",
+   "signosVitales": {
+    "frecuenciaRespiratoria": 18,
+    "grupoSanguineo": "AB+",
+    "pesoKg": 58,
+    "presionArterial": "112/70",
+    "pulso": 88,
+    "saturacionOxigeno": 98,
+    "tallaCm": 160,
+    "temperatura": 36.8
+   },
+   "examenFisico": [],
+   "diagnosticos": [],
+   "tratamientos": [],
+   "ordenes": []
+  },
+  {
+   "idPaciente": 20,
+   "alergiasReportadas": "Ninguna",
+   "estadoConsulta": "Triaje",
+   "motivoConsulta": "Falta de aire y tos",
+   "notaEnfermeria": "Disnea al hablar frases largas. Se coloca en posición sentada.",
+   "signosVitales": {
+    "frecuenciaRespiratoria": 26,
+    "grupoSanguineo": "O+",
+    "pesoKg": 60,
+    "presionArterial": "140/88",
+    "pulso": 102,
+    "saturacionOxigeno": 89,
+    "tallaCm": 158,
+    "temperatura": 37.1
+   },
+   "examenFisico": [],
+   "diagnosticos": [],
+   "tratamientos": [],
+   "ordenes": []
+  }
+ ]
+}

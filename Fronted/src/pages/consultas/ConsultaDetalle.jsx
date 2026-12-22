@@ -5,7 +5,7 @@ import { useAuth } from '../../auth/AuthContext';
 import { puede } from '../../auth/permisos';
 import { AvisosSignos, Campo, Encabezado, Estado, Mensaje, Seccion, Vacio } from '../../components/ui';
 import { fecha, fechaHora } from '../../utils/formato';
-import { alertasSignos, calcularEdad, calcularImc } from '../../utils/clinica';
+import { alertasSignos, calcularEdad, calcularImc, refiereAlergia } from '../../utils/clinica';
 
 const Texto = ({ titulo, valor }) => valor ? (
   <div className="mb-4"><p className="etiqueta mb-1">{titulo}</p><p className="whitespace-pre-line leading-relaxed">{valor}</p></div>
@@ -40,20 +40,19 @@ export function ConsultaDetalle() {
 
   return (
     <>
-      <Encabezado indice={`${p.numeroHistoriaClinica} · ${calcularEdad(p.fechaNacimiento)} años · ${fechaHora(c.fechaHoraAtencion)}`}
-        titulo={c.motivoConsulta}
-        subtitulo={`${p.nombresCompletos} ${p.apellidosCompletos}${c.medico ? ` · ${c.medico.nombresCompletos}` : ''}${firmada ? ` · firmada el ${fechaHora(c.firmadaEn)}` : ''}`}>
+      <Encabezado titulo={c.motivoConsulta}
+        datos={[`${p.nombresCompletos} ${p.apellidosCompletos}`, p.numeroHistoriaClinica, `${calcularEdad(p.fechaNacimiento)} años`, `Atención: ${fechaHora(c.fechaHoraAtencion)}`, c.medico?.nombresCompletos, firmada && `Firmada el ${fechaHora(c.firmadaEn)}`]}>
         <Estado valor={c.estadoConsulta} />
         <Link to={`/pacientes/${p.idPaciente}`} className="btn">Historia del paciente</Link>
-        {esMedico && !firmada && <Link to={`/consultas/${id}/editar`} className="btn btn-primario">Continuar nota<span className="flecha">→</span></Link>}
-        {esMedico && firmada && d.tratamientos.length > 0 && <button className="btn btn-primario" onClick={() => abrirPdf(`/pdf/receta/${id}`)}>Imprimir receta<span className="flecha">→</span></button>}
+        {esMedico && !firmada && <Link to={`/consultas/${id}/editar`} className="btn btn-primario">Continuar nota</Link>}
+        {esMedico && firmada && d.tratamientos.length > 0 && <button className="btn btn-primario" onClick={() => abrirPdf(`/pdf/receta/${id}`)}>Imprimir receta</button>}
       </Encabezado>
       <Mensaje estado={estado} />
-      {c.alergiasReportadas && <p className="aviso aviso-critico mb-6">Alergias referidas en triaje: {c.alergiasReportadas}</p>}
+      {c.alergiasReportadas && <p className={`aviso mb-6 ${refiereAlergia(c.alergiasReportadas) ? 'aviso-critico' : 'aviso-info'}`}>Alergias referidas en triaje: {c.alergiasReportadas}</p>}
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-6 items-start">
-        <div className="flex flex-col gap-6 escalonado">
-          <Seccion indice="01" titulo="Nota médica">
+        <div className="flex flex-col gap-6">
+          <Seccion titulo="Nota médica">
             <Texto titulo="Enfermedad actual" valor={c.enfermedadActual} />
             <Texto titulo="Revisión por sistemas" valor={c.revisionSistemas} />
             {d.examenFisico.length > 0 && (
@@ -67,7 +66,7 @@ export function ConsultaDetalle() {
             {!c.enfermedadActual && !d.examenFisico.length && !c.evolucion && <Vacio>{firmada ? 'Sin detalle registrado.' : 'El médico aún no completa la nota.'}</Vacio>}
           </Seccion>
 
-          <Seccion indice="02" titulo="Diagnósticos">
+          <Seccion titulo="Diagnósticos">
             {d.diagnosticos.length === 0 ? <Vacio>Sin diagnósticos.</Vacio> : d.diagnosticos.map((x) => (
               <div key={x.idDiagnostic} className="fila">
                 <span className="num font-semibold w-14">{x.catalogoCie10.codigoCie}</span>
@@ -77,10 +76,10 @@ export function ConsultaDetalle() {
             ))}
           </Seccion>
 
-          <Seccion indice="03" titulo="Receta">
+          <Seccion titulo="Receta">
             {d.tratamientos.length === 0 ? <Vacio>Sin medicamentos.</Vacio> : d.tratamientos.map((t, i) => (
               <div key={t.idTratamiento} className="fila items-start">
-                <span className="indice w-6 pt-0.5">{i + 1}</span>
+                <span className="num tenue w-6">{i + 1}</span>
                 <div className="flex-1">
                   <p className="font-semibold">{t.nombreMedicamento} <span className="font-normal tenue">{t.formaFarmaceutica} {t.concentracion}</span></p>
                   <p className="text-[13.5px]">{t.indicacionesDosis}</p>
@@ -90,11 +89,11 @@ export function ConsultaDetalle() {
             ))}
           </Seccion>
 
-          <Seccion indice="04" titulo="Órdenes">
+          <Seccion titulo="Órdenes">
             {d.ordenes.length === 0 ? <Vacio>Sin órdenes.</Vacio> : d.ordenes.map((o) => (
               <div key={o.idOrden} className="fila flex-wrap items-start">
                 <div className="flex-1 min-w-[200px]">
-                  <p className="font-medium">{o.descripcion} <span className="tenue font-normal">· {o.tipo}</span>{o.prioridad === 'Urgente' && <span className="pill pill-critico ml-2">Urgente</span>}</p>
+                  <p className="font-medium">{o.descripcion} <span className="tenue font-normal">({o.tipo.toLowerCase()})</span>{o.prioridad === 'Urgente' && <span className="pill pill-critico ml-2">Urgente</span>}</p>
                   {o.indicacion && <p className="tenue text-xs">{o.indicacion}</p>}
                   {o.resultado && <p className="mt-2 text-[13.5px] whitespace-pre-line"><span className="etiqueta mr-2">Resultado {fechaHora(o.resultadoEn)}</span>{o.resultado}</p>}
                 </div>
@@ -110,7 +109,7 @@ export function ConsultaDetalle() {
             ))}
           </Seccion>
 
-          <Seccion indice="05" titulo="Adendas"
+          <Seccion titulo="Adendas"
             accion={esMedico && firmada && !adenda && <button className="btn btn-sm" onClick={() => setAdenda({ texto: '', motivo: '' })}>Añadir adenda</button>}>
             {adenda && (
               <form className="tarjeta-plana flex flex-col gap-3 mb-4" onSubmit={(e) => { e.preventDefault(); hacer(() => api.post(`/consultas/${id}/adendas`, adenda), 'Adenda registrada.').then(() => setAdenda(null)); }}>
@@ -122,13 +121,13 @@ export function ConsultaDetalle() {
             {d.adendas.length === 0 ? <Vacio>{firmada ? 'Sin adendas. La nota original no se modifica.' : 'Disponibles después de firmar.'}</Vacio> : d.adendas.map((a) => (
               <div key={a.idAdenda} className="fila items-start">
                 <span className="num text-xs tenue w-36 shrink-0 pt-0.5">{fechaHora(a.fecha)}</span>
-                <div className="flex-1"><p className="etiqueta mb-1">{a.motivo} · {a.autor}</p><p className="whitespace-pre-line">{a.texto}</p></div>
+                <div className="flex-1"><p className="etiqueta mb-1">{a.motivo}, por {a.autor}</p><p className="whitespace-pre-line">{a.texto}</p></div>
               </div>
             ))}
           </Seccion>
         </div>
 
-        <aside className="flex flex-col gap-6 escalonado">
+        <aside className="flex flex-col gap-6">
           <Seccion titulo="Triaje">
             {!s ? <Vacio>Sin signos vitales.</Vacio> : (
               <>
@@ -158,7 +157,7 @@ export function ConsultaDetalle() {
             )}
             {d.certificados.length === 0 ? <Vacio>{firmada ? 'Sin certificados.' : 'Disponibles después de firmar.'}</Vacio> : d.certificados.map((x) => (
               <div key={x.idCertificado} className="fila">
-                <div className="flex-1"><p className="font-medium">{x.tipo}{x.diasReposo ? ` · ${x.diasReposo} día(s)` : ''}</p><p className="tenue text-xs">{fechaHora(x.emitidoEn)}</p></div>
+                <div className="flex-1"><p className="font-medium">{x.tipo}{x.diasReposo ? `, ${x.diasReposo} día(s)` : ''}</p><p className="tenue text-xs">{fechaHora(x.emitidoEn)}</p></div>
                 {esMedico && <button className="btn btn-sm" onClick={() => abrirPdf(`/pdf/certificado/${x.idCertificado}`)}>PDF</button>}
               </div>
             ))}

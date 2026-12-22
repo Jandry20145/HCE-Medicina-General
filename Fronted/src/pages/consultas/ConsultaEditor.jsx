@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { Plus, X } from 'lucide-react';
 import { api } from '../../services/api';
 import { Alergias, AvisosSignos, Campo, Encabezado, Estado, Mensaje, Seccion } from '../../components/ui';
 import { hora } from '../../utils/formato';
 import { BuscadorCie10 } from '../../components/BuscadorCie10';
 import { SignosVitales } from '../../components/SignosVitales';
-import { SIGNOS_VACIOS, alertasSignos, calcularEdad, calcularImc, signosParaApi } from '../../utils/clinica';
+import { SIGNOS_VACIOS, alertasSignos, calcularEdad, calcularImc, refiereAlergia, signosParaApi } from '../../utils/clinica';
 
 const REGIONES = ['Cabeza y cuello', 'Tórax', 'Corazón', 'Pulmones', 'Abdomen', 'Extremidades', 'Piel', 'Neurológico', 'Genitourinario'];
 const RECETA_VACIA = { nombreMedicamento: '', formaFarmaceutica: 'Tableta', concentracion: '', dosis: '', via: 'Oral', frecuencia: '', duracion: '', cantidad: '', indicacionesDosis: '' };
@@ -103,12 +104,12 @@ export function ConsultaEditor() {
   };
 
   if (!paciente) return <Mensaje estado={estado || { tipo: 'info', texto: 'Cargando…' }} />;
-  const todasAlergias = [...alergias, ...(consulta?.alergiasReportadas ? [`Refiere hoy: ${consulta.alergiasReportadas}`] : [])];
+  const todasAlergias = [...alergias, ...(refiereAlergia(consulta?.alergiasReportadas) ? [`Refiere hoy: ${consulta.alergiasReportadas}`] : [])];
 
   return (
     <>
-      <Encabezado indice={`${paciente.numeroHistoriaClinica} · ${calcularEdad(paciente.fechaNacimiento)} años · ${paciente.sexo}`}
-        titulo={`${paciente.nombresCompletos} ${paciente.apellidosCompletos}`}
+      <Encabezado titulo={`${paciente.nombresCompletos} ${paciente.apellidosCompletos}`}
+        datos={[paciente.numeroHistoriaClinica, `${calcularEdad(paciente.fechaNacimiento)} años`, paciente.sexo]}
         subtitulo={consulta?.estadoConsulta === 'Triaje' ? 'Llegó desde triaje. Complete la nota y fírmela al terminar.' : 'Nota médica. Se guarda como borrador hasta que la firme.'}>
         {consulta && <Estado valor={consulta.estadoConsulta} />}
       </Encabezado>
@@ -116,8 +117,8 @@ export function ConsultaEditor() {
       <div className="mb-6"><Alergias lista={todasAlergias} /></div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-6 items-start">
-        <div className="flex flex-col gap-6 escalonado">
-          <Seccion indice="01" titulo="Anamnesis">
+        <div className="flex flex-col gap-6">
+          <Seccion titulo="Anamnesis">
             <div className="flex flex-col gap-4">
               <Campo etiqueta="Motivo de consulta *"><input className="input" required maxLength={5000} value={form.motivoConsulta} onChange={set('motivoConsulta')} /></Campo>
               <Campo etiqueta="Enfermedad actual"><textarea className="input" rows={4} value={form.enfermedadActual} onChange={set('enfermedadActual')} placeholder="Inicio, evolución, características, síntomas asociados…" /></Campo>
@@ -125,19 +126,19 @@ export function ConsultaEditor() {
             </div>
           </Seccion>
 
-          <Seccion indice="02" titulo="Examen físico"
-            accion={<button type="button" className="btn btn-sm" onClick={() => setForm({ ...form, examenFisico: [...form.examenFisico, { regionAnatomica: REGIONES[form.examenFisico.length % REGIONES.length], hallazgos: '' }] })}>Añadir región</button>}>
+          <Seccion titulo="Examen físico"
+            accion={<button type="button" className="btn btn-sm" onClick={() => setForm({ ...form, examenFisico: [...form.examenFisico, { regionAnatomica: REGIONES[form.examenFisico.length % REGIONES.length], hallazgos: '' }] })}><Plus aria-hidden="true" />Añadir región</button>}>
             {form.examenFisico.length === 0 && <p className="tenue text-sm">Añada las regiones exploradas.</p>}
             {form.examenFisico.map((x, i) => (
               <div key={i} className="grid grid-cols-1 sm:grid-cols-[180px_1fr_auto] gap-2 mb-2">
                 <select className="input" value={x.regionAnatomica} onChange={lista('examenFisico', i, 'regionAnatomica')} aria-label="Región">{REGIONES.map((r) => <option key={r}>{r}</option>)}</select>
                 <input className="input" value={x.hallazgos} onChange={lista('examenFisico', i, 'hallazgos')} placeholder="Hallazgos" aria-label="Hallazgos" />
-                <button type="button" className="btn btn-sm btn-texto" onClick={() => quitar('examenFisico', i)} aria-label="Quitar región">×</button>
+                <button type="button" className="btn btn-sm btn-texto btn-icono" onClick={() => quitar('examenFisico', i)} aria-label="Quitar región"><X aria-hidden="true" /></button>
               </div>
             ))}
           </Seccion>
 
-          <Seccion indice="03" titulo="Diagnóstico CIE-10">
+          <Seccion titulo="Diagnóstico CIE-10">
             <BuscadorCie10 onElegir={(cie) => setForm({ ...form, diagnosticos: [...form.diagnosticos, { cie, tipoDiagnostico: 'Presuntivo', condicionDiagnostico: form.diagnosticos.length ? 'Secundario' : 'Principal', descripcionClinica: '' }] })} />
             <div className="mt-3">
               {form.diagnosticos.map((d, i) => (
@@ -146,15 +147,15 @@ export function ConsultaEditor() {
                   <span className="flex-1 min-w-[180px] capitalize">{d.cie.nombreEnfermedad.toLowerCase()}</span>
                   <select className="input w-auto" value={d.tipoDiagnostico} onChange={lista('diagnosticos', i, 'tipoDiagnostico')} aria-label="Tipo"><option>Presuntivo</option><option>Definitivo</option></select>
                   <select className="input w-auto" value={d.condicionDiagnostico} onChange={lista('diagnosticos', i, 'condicionDiagnostico')} aria-label="Condición"><option>Principal</option><option>Secundario</option></select>
-                  <button type="button" className="btn btn-sm btn-texto" onClick={() => quitar('diagnosticos', i)} aria-label="Quitar diagnóstico">×</button>
+                  <button type="button" className="btn btn-sm btn-texto btn-icono" onClick={() => quitar('diagnosticos', i)} aria-label="Quitar diagnóstico"><X aria-hidden="true" /></button>
                 </div>
               ))}
             </div>
           </Seccion>
 
-          <Seccion indice="04" titulo="Receta"
-            accion={<button type="button" className="btn btn-sm" onClick={() => setForm({ ...form, tratamientos: [...form.tratamientos, { ...RECETA_VACIA }] })}>Añadir medicamento</button>}>
-            {todasAlergias.length > 0 && form.tratamientos.length > 0 && <p className="aviso aviso-alerta mb-3">Revise la prescripción frente a: {todasAlergias.join(' · ')}</p>}
+          <Seccion titulo="Receta"
+            accion={<button type="button" className="btn btn-sm" onClick={() => setForm({ ...form, tratamientos: [...form.tratamientos, { ...RECETA_VACIA }] })}><Plus aria-hidden="true" />Añadir medicamento</button>}>
+            {todasAlergias.length > 0 && form.tratamientos.length > 0 && <p className="aviso aviso-alerta mb-3">Revise la prescripción frente a: {todasAlergias.join(', ')}</p>}
             {form.tratamientos.length === 0 && <p className="tenue text-sm">Prescripción por principio activo (DCI). Los medicamentos sujetos a fiscalización requieren receta especial.</p>}
             {form.tratamientos.map((t, i) => (
               <div key={i} className="tarjeta-plana mb-3 grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -172,8 +173,8 @@ export function ConsultaEditor() {
             ))}
           </Seccion>
 
-          <Seccion indice="05" titulo="Órdenes e interconsultas"
-            accion={<button type="button" className="btn btn-sm" onClick={() => setForm({ ...form, ordenes: [...form.ordenes, { ...ORDEN_VACIA }] })}>Añadir orden</button>}>
+          <Seccion titulo="Órdenes e interconsultas"
+            accion={<button type="button" className="btn btn-sm" onClick={() => setForm({ ...form, ordenes: [...form.ordenes, { ...ORDEN_VACIA }] })}><Plus aria-hidden="true" />Añadir orden</button>}>
             {form.ordenes.length === 0 && <p className="tenue text-sm">Laboratorio, imagen, interconsulta o procedimiento.</p>}
             {form.ordenes.map((o, i) => (
               <div key={i} className="grid grid-cols-1 sm:grid-cols-[150px_1fr_1fr_120px_auto] gap-2 mb-2">
@@ -181,12 +182,12 @@ export function ConsultaEditor() {
                 <input className="input" value={o.descripcion} onChange={lista('ordenes', i, 'descripcion')} placeholder="Biometría hemática" aria-label="Descripción" />
                 <input className="input" value={o.indicacion} onChange={lista('ordenes', i, 'indicacion')} placeholder="Indicación clínica" aria-label="Indicación" />
                 <select className="input" value={o.prioridad} onChange={lista('ordenes', i, 'prioridad')} aria-label="Prioridad"><option>Rutina</option><option>Urgente</option></select>
-                <button type="button" className="btn btn-sm btn-texto" onClick={() => quitar('ordenes', i)} aria-label="Quitar orden">×</button>
+                <button type="button" className="btn btn-sm btn-texto btn-icono" onClick={() => quitar('ordenes', i)} aria-label="Quitar orden"><X aria-hidden="true" /></button>
               </div>
             ))}
           </Seccion>
 
-          <Seccion indice="06" titulo="Evaluación y plan">
+          <Seccion titulo="Evaluación y plan">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Campo etiqueta="Evaluación / evolución" className="md:col-span-2"><textarea className="input" rows={3} value={form.evolucion} onChange={set('evolucion')} /></Campo>
               <Campo etiqueta="Indicaciones y señales de alarma para el paciente" className="md:col-span-2"><textarea className="input" rows={3} value={form.recomendaciones} onChange={set('recomendaciones')} placeholder="Acudir a emergencia si presenta dificultad para respirar, fiebre que no cede…" /></Campo>
@@ -195,9 +196,9 @@ export function ConsultaEditor() {
           </Seccion>
         </div>
 
-        <aside className="flex flex-col gap-4 xl:sticky xl:top-6 aparece">
+        <aside className="flex flex-col gap-4 xl:sticky xl:top-6">
           <section className="tarjeta">
-            <p className="etiqueta mb-3">Triaje</p>
+            <h2 className="h2 mb-3">Triaje</h2>
             {triaje ? (
               <>
                 <dl className="grid grid-cols-3 gap-y-3 gap-x-2">
@@ -206,6 +207,7 @@ export function ConsultaEditor() {
                 </dl>
                 <div className="mt-3"><AvisosSignos avisos={alertasSignos(triaje)} /></div>
                 <p className="tenue text-xs mt-3">{triaje.enfermero?.nombresCompletos}</p>
+                {consulta?.alergiasReportadas && <p className="text-[13px] mt-3"><span className="etiqueta block">Alergias que refirió</span>{consulta.alergiasReportadas}</p>}
                 {consulta?.notaEnfermeria && <p className="text-[13px] mt-3 pt-3 border-t border-[var(--regla)]"><span className="etiqueta block mb-1">Nota de enfermería</span>{consulta.notaEnfermeria}</p>}
               </>
             ) : (
@@ -216,8 +218,8 @@ export function ConsultaEditor() {
             )}
           </section>
           <section className="tarjeta flex flex-col gap-2">
-            <button type="button" className="btn btn-primario justify-between" disabled={enviando || !form.motivoConsulta.trim()} onClick={firmar}>
-              Firmar y cerrar<span className="flecha">→</span>
+            <button type="button" className="btn btn-primario" disabled={enviando || !form.motivoConsulta.trim()} onClick={firmar}>
+              Firmar y cerrar
             </button>
             <button type="button" className="btn" disabled={enviando || !form.motivoConsulta.trim()} onClick={borrador}>Guardar borrador</button>
             <p className="tenue text-xs mt-1">Para firmar se necesita al menos un diagnóstico. Firmada, la nota no se edita: se corrige con adendas.</p>

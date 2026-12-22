@@ -28,12 +28,12 @@ export function AuditoriaPage() {
 
   return (
     <>
-      <Encabezado indice="Administración" titulo="Auditoría" subtitulo="Últimas 200 acciones: quién, qué, cuándo y desde dónde. Solo identificadores; ningún dato clínico." />
+      <Encabezado titulo="Auditoría" subtitulo="Últimas 200 acciones: quién, qué, cuándo y desde dónde. Solo identificadores; ningún dato clínico." />
       <Mensaje estado={estado} />
-      <input className="input max-w-md mb-5 aparece" aria-label="Filtrar auditoría" placeholder="Filtrar por usuario, acción o IP…" value={filtro} onChange={(e) => setFiltro(e.target.value)} />
-      <div className="tarjeta p-0 overflow-x-auto aparece">
+      <input className="input max-w-md mb-5" aria-label="Filtrar auditoría" placeholder="Filtrar por usuario, acción o IP…" value={filtro} onChange={(e) => setFiltro(e.target.value)} />
+      <div className="tarjeta p-0 overflow-x-auto">
         <table className="tabla">
-          <thead><tr><th className="etiqueta">Fecha</th><th className="etiqueta">Usuario</th><th className="etiqueta">Acción</th><th className="etiqueta">Detalle</th><th className="etiqueta">IP</th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th><th>IP</th></tr></thead>
           <tbody>
             {visibles.map((r) => (
               <tr key={r.id}>

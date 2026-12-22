@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alertasSignos, autocompletarCedula, calcularEdad, calcularImc, cedulaValida, clasificarImc, digitoVerificador, estadoCedula, filtrarCitas, ordenarPacientes, signosParaApi } from './clinica';
+import { alertasSignos, autocompletarCedula, calcularEdad, calcularImc, cedulaValida, clasificarImc, digitoVerificador, estadoCedula, filtrarCitas, ordenarPacientes, refiereAlergia, signosParaApi } from './clinica';
 
 describe('calcularEdad', () => {
   const hoy = new Date(2026, 10, 23); // 23 nov 2026
@@ -145,5 +145,14 @@ describe('estadoCedula', () => {
     expect(estadoCedula('1710').nivel).toBe('info');
     expect(estadoCedula('1710034065').nivel).toBe('ok');
     expect(estadoCedula('1710034066').texto).toContain('debería ser 5');
+  });
+});
+
+describe('refiereAlergia', () => {
+  it('no alarma cuando el paciente niega alergias', () => {
+    for (const t of ['', null, 'Ninguna', 'ninguna conocida.', 'No refiere', 'Niega alergias']) expect(refiereAlergia(t)).toBe(false);
+  });
+  it('avisa ante cualquier otro texto, aunque empiece con una negación', () => {
+    for (const t of ['Penicilina', 'Ninguna salvo penicilina', 'No recuerda, posible sulfa']) expect(refiereAlergia(t)).toBe(true);
   });
 });

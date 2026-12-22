@@ -16,6 +16,11 @@ let alExpirarSesion = () => {};
 export const onSesionExpirada = (fn) => { alExpirarSesion = fn; };
 
 export async function apiFetch(path, { method = 'GET', body, raw = false } = {}) {
+  // Comparación literal: así la compilación normal descarta por completo el código de la demostración.
+  if (import.meta.env.MODE === 'demo') {
+    const { atender } = await import('../demo/servidor');
+    return atender(path, { method, body });
+  }
   let res;
   try {
     res = await fetch(`${API_URL}${path}`, {

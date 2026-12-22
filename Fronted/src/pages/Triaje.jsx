@@ -40,16 +40,16 @@ export function Triaje() {
 
   return (
     <>
-      <Encabezado indice={paciente ? `${paciente.numeroHistoriaClinica} · ${calcularEdad(paciente.fechaNacimiento)} años · ${paciente.sexo}` : 'Triaje'}
-        titulo={paciente ? `Triaje · ${paciente.nombresCompletos}` : 'Triaje'}
+      <Encabezado titulo={paciente ? `Triaje de ${paciente.nombresCompletos} ${paciente.apellidosCompletos}` : 'Triaje'}
+        datos={paciente && [paciente.numeroHistoriaClinica, `${calcularEdad(paciente.fechaNacimiento)} años`, paciente.sexo]}
         subtitulo="Al guardar, el paciente pasa a la cola del médico con estos datos, la hora y su nombre." />
       <Mensaje estado={estado} />
       <div className="mb-6"><Alergias lista={alergias} /></div>
-      <form onSubmit={guardar} className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-6 items-start escalonado">
-        <Seccion indice="01" titulo="Signos vitales">
+      <form onSubmit={guardar} className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-6 items-start">
+        <Seccion titulo="Signos vitales">
           <SignosVitales valor={signos} onChange={setSignos} />
         </Seccion>
-        <Seccion indice="02" titulo="Observaciones de ingreso">
+        <Seccion titulo="Observaciones de ingreso">
           <div className="flex flex-col gap-4">
             <Campo etiqueta="Motivo breve *"><input className="input" required maxLength={500} value={form.motivo} onChange={(e) => setForm({ ...form, motivo: e.target.value })} placeholder="Ej.: dolor de garganta hace 2 días" /></Campo>
             <Campo etiqueta="Alergias que refiere hoy" ayuda="Si es nueva, regístrela también en Antecedentes del paciente.">
@@ -57,7 +57,7 @@ export function Triaje() {
             </Campo>
             <Campo etiqueta="Nota de enfermería"><textarea className="input" rows={4} maxLength={5000} value={form.notaEnfermeria} onChange={(e) => setForm({ ...form, notaEnfermeria: e.target.value })} /></Campo>
             <p className="tenue text-xs">Enfermería no registra diagnósticos ni prescripciones.</p>
-            <button className="btn btn-primario self-start" disabled={enviando}>{enviando ? 'Guardando…' : 'Enviar al médico'}<span className="flecha">→</span></button>
+            <button className="btn btn-primario self-start" disabled={enviando}>{enviando ? 'Guardando…' : 'Enviar al médico'}</button>
           </div>
         </Seccion>
       </form>

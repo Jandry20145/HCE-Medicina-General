@@ -28,13 +28,13 @@ export const CambiarPassword = () => {
 
   return (
     <>
-      <Encabezado indice="Cuenta" titulo="Contraseña" subtitulo="Mínimo 8 caracteres. Al cambiarla, se cierran sus sesiones en otros equipos." />
-      <form onSubmit={enviar} className="tarjeta flex flex-col gap-4 max-w-md aparece">
+      <Encabezado titulo="Cambiar contraseña" subtitulo="Mínimo 8 caracteres. Al cambiarla, se cierran sus sesiones en otros equipos." />
+      <form onSubmit={enviar} className="tarjeta flex flex-col gap-4 max-w-md">
         <Mensaje estado={estado} />
         <Campo etiqueta="Contraseña actual"><input type="password" className="input" autoComplete="current-password" required value={form.passwordActual} onChange={set('passwordActual')} /></Campo>
         <Campo etiqueta="Contraseña nueva"><input type="password" className="input" autoComplete="new-password" required minLength={8} value={form.passwordNueva} onChange={set('passwordNueva')} /></Campo>
         <Campo etiqueta="Repita la contraseña nueva"><input type="password" className="input" autoComplete="new-password" required minLength={8} value={form.confirmacion} onChange={set('confirmacion')} /></Campo>
-        <button className="btn btn-primario self-start" disabled={enviando}>{enviando ? 'Guardando…' : 'Guardar'}<span className="flecha">→</span></button>
+        <button className="btn btn-primario self-start" disabled={enviando}>{enviando ? 'Guardando…' : 'Guardar'}</button>
       </form>
     </>
   );

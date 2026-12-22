@@ -12,7 +12,6 @@ const CAMPOS = [
 ];
 const NIVEL = { normal: 'pill-ok', alerta: 'pill-alerta', critico: 'pill-critico' };
 
-
 /** Captura de signos con IMC y avisos en vivo. Los avisos orientan; no bloquean. */
 export function SignosVitales({ valor, onChange, soloLectura = false }) {
   const imc = calcularImc(valor.pesoKg, valor.tallaCm);
@@ -36,7 +35,7 @@ export function SignosVitales({ valor, onChange, soloLectura = false }) {
       <div className="flex flex-wrap items-center gap-2">
         <span className="etiqueta mr-1">IMC</span>
         {imc == null ? <span className="tenue text-sm">Ingrese peso y talla</span>
-          : <span className={`pill ${NIVEL[clase.nivel]}`}>{imc} kg/m² · {clase.etiqueta}</span>}
+          : <span className={`pill ${NIVEL[clase.nivel]}`}>{imc} kg/m², {clase.etiqueta.toLowerCase()}</span>}
       </div>
       <AvisosSignos avisos={alertasSignos(valor)} />
     </div>

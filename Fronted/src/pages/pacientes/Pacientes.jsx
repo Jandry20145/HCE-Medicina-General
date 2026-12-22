@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ArrowDown, ArrowUp, Plus } from 'lucide-react';
 import { api } from '../../services/api';
 import { Encabezado, Mensaje, Vacio } from '../../components/ui';
 import { calcularEdad, ORDEN_PACIENTES, ordenarPacientes } from '../../utils/clinica';
@@ -18,11 +19,11 @@ function ordenGuardado() {
 function Columna({ criterio, orden, onOrdenar, children }) {
   const activo = orden.criterio === criterio;
   return (
-    <th className="etiqueta" aria-sort={activo ? (orden.direccion === 'asc' ? 'ascending' : 'descending') : 'none'}>
-      <button type="button" className="inline-flex items-center gap-1 uppercase tracking-[inherit] hover:underline"
+    <th aria-sort={activo ? (orden.direccion === 'asc' ? 'ascending' : 'descending') : 'none'}>
+      <button type="button"
         onClick={() => onOrdenar(criterio)} title={`Ordenar por ${ORDEN_PACIENTES[criterio].etiqueta.toLowerCase()}`}>
         {children}
-        <span aria-hidden="true" style={{ opacity: activo ? 1 : 0.25 }}>{activo && orden.direccion === 'desc' ? '↓' : '↑'}</span>
+        {activo && (orden.direccion === 'desc' ? <ArrowDown aria-hidden="true" /> : <ArrowUp aria-hidden="true" />)}
       </button>
     </th>
   );
@@ -54,26 +55,26 @@ export function Pacientes() {
 
   return (
     <>
-      <Encabezado indice="Expedientes" titulo="Pacientes" subtitulo="Busque por nombre, cédula o número de historia clínica. Pulse un encabezado para ordenar.">
-        <Link to="/pacientes/nuevo" className="btn btn-primario">Nuevo paciente<span className="flecha">→</span></Link>
+      <Encabezado titulo="Pacientes" subtitulo="Busque por nombre, cédula o número de historia clínica. Pulse un encabezado para ordenar.">
+        <Link to="/pacientes/nuevo" className="btn btn-primario"><Plus aria-hidden="true" />Nuevo paciente</Link>
       </Encabezado>
       <Mensaje estado={error} />
-      <div className="flex flex-wrap items-center gap-3 mb-5 aparece">
-        <input className="input max-w-md flex-1 min-w-[220px]" placeholder="Buscar…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar paciente" />
+      <div className="flex flex-wrap items-center gap-3 mb-5">
+        <input className="input max-w-md flex-1 min-w-[220px]" placeholder="Nombre, cédula o N.º de HC" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar paciente" />
         <select className="input w-auto" value={orden.criterio} aria-label="Ordenar por"
           onChange={(e) => setOrden({ criterio: e.target.value, direccion: 'asc' })}>
           {Object.entries(ORDEN_PACIENTES).map(([k, v]) => <option key={k} value={k}>Ordenar: {v.etiqueta}</option>)}
         </select>
         <button type="button" className="btn btn-texto" aria-label="Invertir orden"
           onClick={() => setOrden((o) => ({ ...o, direccion: o.direccion === 'asc' ? 'desc' : 'asc' }))}>
-          {orden.direccion === 'asc' ? '↑ Ascendente' : '↓ Descendente'}
+          {orden.direccion === 'asc' ? <><ArrowUp aria-hidden="true" />Ascendente</> : <><ArrowDown aria-hidden="true" />Descendente</>}
         </button>
         <select className="input w-auto" value={sexo} onChange={(e) => setSexo(e.target.value)} aria-label="Filtrar por sexo">
           <option value="">Todos los sexos</option><option>Femenino</option><option>Masculino</option><option>Otro</option>
         </select>
         {pacientes && <span className="tenue text-xs num ml-auto">{lista.length} de {pacientes.length} pacientes</span>}
       </div>
-      <div className="tarjeta p-0 overflow-x-auto aparece">
+      <div className="tarjeta p-0 overflow-x-auto">
         <table className="tabla">
           <thead>
             <tr>
@@ -84,7 +85,7 @@ export function Pacientes() {
               <Columna criterio="cedula" {...col}>Cédula</Columna>
               <Columna criterio="edad" {...col}>Edad</Columna>
               <Columna criterio="sexo" {...col}>Sexo</Columna>
-              <th className="etiqueta">Teléfono</th>
+              <th>Teléfono</th>
             </tr>
           </thead>
           <tbody>

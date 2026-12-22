@@ -48,12 +48,12 @@ export function UsuariosPage() {
 
   return (
     <>
-      <Encabezado indice="Administración" titulo="Usuarios" subtitulo="Cuentas del personal, rol y estado. Desactivar a alguien cierra sus sesiones al instante." />
+      <Encabezado titulo="Usuarios" subtitulo="Cuentas del personal, rol y estado. Desactivar a alguien cierra sus sesiones al instante." />
       <Mensaje estado={estado} />
       <div className="grid grid-cols-1 2xl:grid-cols-[1fr_340px] gap-6 items-start">
-        <div className="tarjeta p-0 overflow-x-auto aparece">
+        <div className="tarjeta p-0 overflow-x-auto">
           <table className="tabla">
-            <thead><tr><th className="etiqueta">Usuario</th><th className="etiqueta">Nombre</th><th className="etiqueta">Rol</th><th className="etiqueta">Registro</th><th className="etiqueta">Estado</th><th><span className="sr-only">Acciones</span></th></tr></thead>
+            <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Registro</th><th>Estado</th><th><span className="sr-only">Acciones</span></th></tr></thead>
             <tbody>
               {usuarios.map((u) => {
                 const soyYo = u.username === yo?.username;
@@ -80,16 +80,16 @@ export function UsuariosPage() {
           </table>
         </div>
 
-        <Seccion indice="01" titulo="Nuevo usuario" className="aparece">
+        <Seccion titulo="Nuevo usuario">
           <form onSubmit={crear} className="flex flex-col gap-3">
             <Campo etiqueta="Usuario"><input className="input" required pattern="[a-zA-Z0-9._\-]{3,50}" value={nuevo.username} onChange={set('username')} placeholder="nombre.apellido" /></Campo>
             <Campo etiqueta="Nombres completos"><input className="input" required maxLength={150} value={nuevo.nombresCompletos} onChange={set('nombresCompletos')} /></Campo>
             <Campo etiqueta="Rol"><select className="input" value={nuevo.rol} onChange={set('rol')}>{ROLES.map((r) => <option key={r.valor} value={r.valor}>{r.etiqueta}</option>)}</select></Campo>
             {nuevo.rol === 'Medico' && <Campo etiqueta="Registro profesional" ayuda="Se imprime en recetas y certificados."><input className="input" maxLength={50} value={nuevo.registroProfesional} onChange={set('registroProfesional')} /></Campo>}
             <Campo etiqueta="Contraseña inicial"><input className="input" type="password" required minLength={8} autoComplete="new-password" value={nuevo.password} onChange={set('password')} /></Campo>
-            <button className="btn btn-primario self-start mt-1">Crear usuario<span className="flecha">→</span></button>
+            <button className="btn btn-primario self-start mt-1">Crear usuario</button>
           </form>
-          <p className="tenue text-xs mt-4">Roles: {ROLES.map((r) => etiquetaRol(r.valor)).join(' · ')}. Administración no accede a información clínica.</p>
+          <p className="tenue text-xs mt-4">Roles: {ROLES.map((r) => etiquetaRol(r.valor)).join(', ')}. Administración no accede a información clínica.</p>
         </Seccion>
       </div>
     </>

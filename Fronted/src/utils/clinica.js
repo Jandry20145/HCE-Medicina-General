@@ -233,3 +233,12 @@ export function filtrarCitas(citas, { texto = '', estados = [], orden = 'hora', 
 
 /** Formulario de signos vitales vacío. */
 export const SIGNOS_VACIOS = { presionArterial: '', pulso: '', frecuenciaRespiratoria: '', temperatura: '', saturacionOxigeno: '', pesoKg: '', tallaCm: '', grupoSanguineo: '' };
+
+/**
+ * ¿El texto de alergias del triaje describe una alergia? Solo descarta negaciones completas
+ * ("Ninguna", "No refiere"); ante cualquier otro texto, avisa.
+ */
+export function refiereAlergia(texto) {
+  const t = String(texto || '').trim().replace(/\.$/, '');
+  return t !== '' && !/^(ningun[ao]( conocid[ao])?|no|no refiere( alergias)?|niega( alergias)?|sin alergias( conocidas)?|n\/a|-)$/i.test(t);
+}

@@ -1,4 +1,4 @@
-# BioHCEMG · Historia Clínica Electrónica de Medicina General
+# SoftMed · Historia Clínica Electrónica de Medicina General
 
 Registro de pacientes, antecedentes y consultas de medicina general (signos vitales, examen
 físico regional, diagnóstico CIE-10, tratamiento) con reporte PDF, control de acceso por rol y
@@ -23,6 +23,17 @@ Requisito: Docker Desktop en ejecución.
 
 Operación diaria (respaldos, actualización, HTTPS, problemas frecuentes):
 [docs/OPERACION.md](docs/OPERACION.md).
+
+## Demostración pública
+
+`Fronted/` también se compila como demostración sin servidor: los datos son ficticios, viven en la
+pestaña del navegador y se entra con un clic por rol. La instalación real no incluye ese código.
+
+- Probarla en local: `cd Fronted && npm run dev:demo`
+- Publicarla en Vercel: `cd Fronted && npx vercel --prod` (la configuración está en `Fronted/vercel.json`)
+- Enlace directo a un rol: `/?rol=medico`, `/?rol=enfermeria` o `/?rol=admin`
+
+Nunca ponga pacientes reales en `Fronted/src/demo/`: todo lo que hay ahí es público.
 
 ## Roles
 

@@ -14,7 +14,7 @@ export function BuscadorPaciente({ valor, onElegir }) {
       <div className="tarjeta-plana flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="font-medium truncate">{valor.nombresCompletos} {valor.apellidosCompletos}</p>
-          <p className="tenue text-xs num">CI {valor.cedulaIdentidad} · {calcularEdad(valor.fechaNacimiento)} años · {valor.numeroHistoriaClinica}</p>
+          <p className="tenue text-xs num">{valor.numeroHistoriaClinica}, cédula {valor.cedulaIdentidad}, {calcularEdad(valor.fechaNacimiento)} años</p>
         </div>
         <button type="button" className="btn btn-sm btn-texto" onClick={() => onElegir(null)}>Cambiar</button>
       </div>
@@ -37,7 +37,7 @@ export function BuscadorPaciente({ valor, onElegir }) {
               <button type="button" onClick={() => { onElegir(p); setQ(''); }}
                 className="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--hundido)] bg-transparent border-0 cursor-pointer">
                 <span className="font-medium">{p.nombresCompletos} {p.apellidosCompletos}</span>
-                <span className="tenue text-xs num block">CI {p.cedulaIdentidad} · {calcularEdad(p.fechaNacimiento)} años</span>
+                <span className="tenue text-xs num block">Cédula {p.cedulaIdentidad}, {calcularEdad(p.fechaNacimiento)} años</span>
               </button>
             </li>
           ))}

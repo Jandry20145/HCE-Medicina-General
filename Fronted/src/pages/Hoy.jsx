@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../auth/AuthContext';
-import { Dato, Encabezado, Estado, Seccion, Vacio } from '../components/ui';
+import { Cifras, Encabezado, Estado, Seccion, Vacio } from '../components/ui';
 import { hora, fechaHora } from '../utils/formato';
-import { calcularEdad } from '../utils/clinica';
+import { calcularEdad, refiereAlergia } from '../utils/clinica';
 
 const saludo = () => {
   const h = new Date().getHours();
@@ -21,7 +22,7 @@ export function Hoy() {
 
   return (
     <>
-      <Encabezado indice={hoyLargo()} titulo={`${saludo()}, ${nombre}`}
+      <Encabezado titulo={`${saludo()}, ${nombre}`} datos={[hoyLargo()]}
         subtitulo={{
           Enfermeria: 'Agenda del día, sala de espera y triaje.',
           Medico: 'Pacientes listos para atender y notas por firmar.',
@@ -42,12 +43,8 @@ function HoyEnfermeria({ stats }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 escalonado">
-        <Dato etiqueta="Citas hoy" valor={stats?.citasHoy} />
-        <Dato etiqueta="En sala de espera" valor={stats?.enEspera} nota="Llegaron y esperan triaje" />
-        <Dato etiqueta="Triados, esperan médico" valor={stats?.porAtender} />
-      </div>
-      <Seccion indice="01" titulo="Agenda de hoy" className="aparece"
+      <Cifras datos={[['Citas hoy', stats?.citasHoy], ['En sala de espera', stats?.enEspera], ['Triados, esperan médico', stats?.porAtender]]} />
+      <Seccion titulo="Agenda de hoy"
         accion={<Link to="/agenda" className="btn btn-sm">Abrir agenda</Link>}>
         {activas.length === 0 ? <Vacio>No quedan citas pendientes hoy.</Vacio> : (
           <div>
@@ -83,27 +80,23 @@ function HoyMedico({ stats }) {
       <div className="fila">
         <div className="min-w-0 flex-1">
           <p className="font-medium truncate">{p.nombresCompletos} {p.apellidosCompletos}</p>
-          <p className="tenue text-xs">{calcularEdad(p.fechaNacimiento)} años · {c.motivoConsulta} · {fechaHora(c.fechaHoraAtencion)}</p>
+          <p className="tenue text-xs">{calcularEdad(p.fechaNacimiento)} años, {c.motivoConsulta}. Llegó: {fechaHora(c.fechaHoraAtencion)}</p>
         </div>
-        {c.alergiasReportadas && <span className="pill pill-critico hidden sm:inline-flex">Alergia</span>}
+        {refiereAlergia(c.alergiasReportadas) && <span className="pill pill-critico">Alergia</span>}
         <Estado valor={c.estadoConsulta} />
-        <Link to={`/consultas/${c.idConsulta}/editar`} className="btn btn-sm btn-primario">{accion}<span className="flecha" aria-hidden="true">→</span></Link>
+        <Link to={`/consultas/${c.idConsulta}/editar`} className="btn btn-sm btn-primario">{accion}</Link>
       </div>
     );
   };
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 escalonado">
-        <Dato etiqueta="Esperan atención" valor={stats?.porAtender} nota="Ya pasaron por triaje" />
-        <Dato etiqueta="Borradores sin firmar" valor={stats?.borradores} />
-        <Dato etiqueta="Consultas hoy" valor={stats?.consultasHoy} />
-      </div>
-      <Seccion indice="01" titulo="En espera" className="aparece">
+      <Cifras datos={[['Esperan atención', stats?.porAtender], ['Borradores sin firmar', stats?.borradores], ['Consultas hoy', stats?.consultasHoy]]} />
+      <Seccion titulo="En espera">
         {triados.length === 0 ? <Vacio>Nadie en espera. Enfermería los enviará tras el triaje.</Vacio>
           : triados.map((c) => <Fila key={c.idConsulta} c={c} accion="Atender" />)}
       </Seccion>
-      <Seccion indice="02" titulo="Por firmar" className="aparece">
+      <Seccion titulo="Por firmar">
         {borradores.length === 0 ? <Vacio>Todas sus notas están firmadas.</Vacio>
           : borradores.map((c) => <Fila key={c.idConsulta} c={c} accion="Continuar" />)}
       </Seccion>
@@ -118,13 +111,9 @@ function HoyAdmin({ stats }) {
   useEffect(() => { api.get('/admin/auditoria').then((r) => setEventos(r.filter((e) => RIESGO.has(e.accion)).slice(0, 8))).catch(() => {}); }, []);
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 escalonado">
-        <Dato etiqueta="Usuarios activos" valor={stats?.usuariosActivos} />
-        <Dato etiqueta="Pacientes registrados" valor={stats?.pacientes} nota="Solo el conteo" />
-        <Dato etiqueta="Consultas 7 días" valor={stats?.consultasSemana} />
-      </div>
+      <Cifras datos={[['Usuarios activos', stats?.usuariosActivos], ['Pacientes registrados', stats?.pacientes], ['Consultas 7 días', stats?.consultasSemana]]} />
       <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6">
-        <Seccion indice="01" titulo="Eventos de seguridad recientes" className="aparece"
+        <Seccion titulo="Eventos de seguridad recientes"
           accion={<Link to="/admin/auditoria" className="btn btn-sm">Ver auditoría</Link>}>
           {eventos.length === 0 ? <Vacio>Sin intentos fallidos ni cambios sensibles recientes.</Vacio> : eventos.map((e) => (
             <div key={e.id} className="fila">
@@ -134,11 +123,11 @@ function HoyAdmin({ stats }) {
             </div>
           ))}
         </Seccion>
-        <Seccion indice="02" titulo="Accesos directos" className="aparece">
+        <Seccion titulo="Accesos directos">
           <div className="flex flex-col gap-2">
-            <Link to="/admin/usuarios" className="btn justify-between">Crear o dar de baja usuarios <span aria-hidden="true">→</span></Link>
-            <Link to="/admin/configuracion" className="btn justify-between">Horario y documentos <span aria-hidden="true">→</span></Link>
-            <Link to="/cuenta/password" className="btn justify-between">Cambiar mi contraseña <span aria-hidden="true">→</span></Link>
+            <Link to="/admin/usuarios" className="btn justify-between">Crear o dar de baja usuarios<ChevronRight aria-hidden="true" /></Link>
+            <Link to="/admin/configuracion" className="btn justify-between">Horario y documentos<ChevronRight aria-hidden="true" /></Link>
+            <Link to="/cuenta/password" className="btn justify-between">Cambiar mi contraseña<ChevronRight aria-hidden="true" /></Link>
           </div>
           <p className="tenue text-xs mt-4">Respaldos: <code>docker compose run --rm backup</code> (docs/OPERACION.md).</p>
         </Seccion>
