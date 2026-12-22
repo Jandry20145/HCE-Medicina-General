@@ -1,132 +1,109 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { User, Lock, Eye, EyeOff, LogIn } from 'lucide-react';
-import { API_URL } from '../services/api';
+import { useEffect, useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ClipboardPlus, HeartPulse, Settings, ShieldCheck, Stethoscope } from 'lucide-react';
+import { useAuth } from '../auth/AuthContext';
+import { Logo } from '../components/Logo';
+import { DEMO, ROLES_DEMO } from '../demo/roles';
+import './LoginPage.css';
+
+const BASE = 66;
+/** Un latido (P, QRS, T) de 200 unidades de ancho a partir de x. */
+const latido = (x) => `L${x + 40} ${BASE}C${x + 48} ${BASE - 9} ${x + 58} ${BASE - 9} ${x + 66} ${BASE}L${x + 80} ${BASE}L${x + 86} ${BASE + 10}L${x + 96} ${BASE - 52}L${x + 106} ${BASE + 20}L${x + 114} ${BASE}L${x + 128} ${BASE}C${x + 140} ${BASE - 16} ${x + 158} ${BASE - 16} ${x + 170} ${BASE}L${x + 200} ${BASE}`;
+const TRAZO = `M0 ${BASE}${[0, 200, 400, 600].map(latido).join('')}`;
+
+const PASOS = [
+  { icono: HeartPulse, titulo: 'Triaje con avisos en vivo', texto: 'Los signos fuera de rango se señalan mientras se escriben.' },
+  { icono: ClipboardPlus, titulo: 'Nota y receta en una pantalla', texto: 'Con el catálogo CIE-10 y las alergias siempre a la vista.' },
+  { icono: ShieldCheck, titulo: 'Firmada y auditada', texto: 'La nota firmada no se edita: se corrige con adendas.' },
+];
+const ICONO_ROL = { medico: Stethoscope, enfermeria: HeartPulse, admin: Settings };
 
 export const LoginPage = () => {
+  const { usuario, login, aviso } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-  const navigate = useNavigate();
+  const [enviando, setEnviando] = useState(false);
+  const destino = location.state?.from?.pathname || '/';
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
+  useEffect(() => { document.title = DEMO ? 'SoftMed, historia clínica electrónica' : 'Acceso | SoftMed'; }, []);
+
+  if (usuario) return <Navigate to={destino} replace />;
+
+  const entrar = async (nombre, clave) => {
+    setError('');
+    setEnviando(true);
     try {
-      const res = await fetch(`${API_URL}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        localStorage.setItem('isAuthenticated', 'true');
-        localStorage.setItem('userRol', data.rol);
-        localStorage.setItem('userName', data.nombresCompletos);
-        localStorage.setItem('userId', data.idUsuario);
-        navigate('/');
-      } else {
-        setError('Usuario o contraseña incorrectos');
-      }
+      await login(nombre, clave);
+      navigate(destino, { replace: true });
     } catch (err) {
-      setError('Error al conectar con el servidor');
+      setError(err.message);
+      setPassword('');
+    } finally {
+      setEnviando(false);
     }
   };
+  const mensaje = error || aviso;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center relative">
-      <div className="absolute inset-0 bg-blue-950/70 backdrop-blur-sm"></div>
-      
-      <div className="w-full max-w-md p-8 m-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl shadow-2xl relative z-10 overflow-hidden">
-        {/* Elementos decorativos (blobs) */}
-        <div className="absolute -top-10 -right-10 w-40 h-40 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl opacity-60 animate-pulse"></div>
-        <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-600 rounded-full mix-blend-multiply filter blur-xl opacity-60 animate-pulse" style={{ animationDelay: '2s' }}></div>
-        
-        <div className="relative z-20 text-center mb-10">
-          <div className="w-20 h-20 bg-gradient-to-tr from-cyan-400 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/50">
-            <LogIn className="w-10 h-10 text-white" />
-          </div>
-          <h1 className="text-3xl font-bold text-white tracking-wide">Bienvenido</h1>
-          <p className="text-blue-200 mt-2 text-sm font-light">Ingrese a su portal médico</p>
-        </div>
+    <div className="acceso">
+      <main className="acceso-entrada">
+        <header><Logo /></header>
+        <div className="acceso-cuerpo">
+          <h1>{DEMO ? 'Pruebe SoftMed con un clic' : 'Acceso del personal'}</h1>
+          <p className="acceso-bajada">
+            {DEMO ? 'Historia clínica electrónica para medicina general. Elija un rol: no necesita cuenta ni contraseña.'
+              : 'Ingrese con el usuario que le asignó el administrador.'}
+          </p>
+          {mensaje && <p className="aviso aviso-critico mb-4" role="alert">{mensaje}</p>}
 
-        <form onSubmit={handleLogin} className="relative z-20 space-y-6">
-          {error && (
-            <div className="bg-red-500/20 border border-red-500/50 text-red-200 px-4 py-3 rounded-xl text-sm text-center font-medium animate-pulse shadow-lg shadow-red-500/20">
-              {error}
-            </div>
-          )}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-blue-100 ml-1">Usuario</label>
-            <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-blue-300 group-focus-within:text-white transition-colors">
-                <User className="h-5 w-5" />
-              </div>
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="block w-full pl-12 pr-4 py-3.5 border border-white/20 rounded-2xl leading-5 bg-white/5 text-white placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300 sm:text-sm hover:bg-white/10"
-                placeholder="Ingrese su usuario"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-blue-100 ml-1">Contraseña</label>
-            <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-blue-300 group-focus-within:text-white transition-colors">
-                <Lock className="h-5 w-5" />
-              </div>
-              <input
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="block w-full pl-12 pr-12 py-3.5 border border-white/20 rounded-2xl leading-5 bg-white/5 text-white placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300 sm:text-sm hover:bg-white/10"
-                placeholder="••••••••"
-                required
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-4 flex items-center text-blue-300 hover:text-white transition-colors"
-              >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between pt-2">
-            <div className="flex items-center">
-              <input
-                id="remember-me"
-                name="remember-me"
-                type="checkbox"
-                className="h-4 w-4 text-cyan-500 focus:ring-cyan-400 border-white/20 rounded bg-white/5 cursor-pointer accent-cyan-500"
-              />
-              <label htmlFor="remember-me" className="ml-2 block text-sm text-blue-200 cursor-pointer hover:text-white transition-colors">
-                Recordarme
+          {DEMO ? (
+            <ul className="acceso-roles">
+              {ROLES_DEMO.map((r, i) => {
+                const Icono = ICONO_ROL[r.usuario];
+                return (
+                  <li key={r.usuario}>
+                    <button type="button" className={`acceso-rol ${i === 0 ? 'acceso-rol-principal' : ''}`} disabled={enviando} onClick={() => entrar(r.usuario, '')}>
+                      <Icono aria-hidden="true" strokeWidth={1.9} /><strong>{r.nombre}</strong><span>{r.detalle}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <form className="acceso-formulario" onSubmit={(e) => { e.preventDefault(); entrar(username.trim(), password); }}>
+              <label className="campo">
+                <span>Usuario</span>
+                <input className="input" autoComplete="username" autoCapitalize="none" required autoFocus value={username} onChange={(e) => setUsername(e.target.value)} />
               </label>
-            </div>
+              <label className="campo">
+                <span>Contraseña</span>
+                <input className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+              </label>
+              <button className="btn btn-primario" disabled={enviando}>{enviando ? 'Verificando…' : 'Entrar'}</button>
+            </form>
+          )}
 
-            <div className="text-sm">
-              <a href="#" className="font-medium text-cyan-400 hover:text-cyan-300 transition-colors">
-                ¿Olvidó su contraseña?
-              </a>
-            </div>
-          </div>
+          <p className="acceso-ayuda">
+            {DEMO ? 'Los pacientes son ficticios. Lo que cambie se guarda solo en esta pestaña y se borra al cerrarla.'
+              : 'Tras 5 intentos fallidos el acceso se bloquea 15 minutos. Si olvidó su contraseña, el administrador la restablece.'}
+          </p>
+        </div>
+      </main>
 
-          <div className="pt-4">
-            <button
-              type="submit"
-              className="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent rounded-2xl shadow-lg shadow-cyan-500/30 text-sm font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-blue-900 focus:ring-cyan-500 transition-all duration-300 hover:scale-[1.02] active:scale-95"
-            >
-              Iniciar Sesión
-            </button>
-          </div>
-        </form>
-      </div>
+      <section className="acceso-relato" aria-label="Qué hace SoftMed">
+        <p className="acceso-lema">Cada consulta, completa y segura.</p>
+        <div className="acceso-trazo" aria-hidden="true">
+          <svg viewBox="0 0 800 96" preserveAspectRatio="none"><path d={TRAZO} vectorEffect="non-scaling-stroke" /></svg>
+        </div>
+        <ul className="acceso-pasos">
+          {PASOS.map(({ icono: Icono, titulo, texto }) => (
+            <li key={titulo}><Icono aria-hidden="true" strokeWidth={1.9} /><strong>{titulo}</strong><span>{texto}</span></li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 };

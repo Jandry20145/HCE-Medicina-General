@@ -1,0 +1,59 @@
+/* Hallmark · shape: app screen (acceso) · theme: brand (familia SoftSkills): se entra a la izquierda, se explica a la derecha. */
+.acceso { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--superficie); }
+.acceso-entrada { display: flex; flex-direction: column; padding: 24px clamp(20px, 4vw, 48px); }
+.acceso-cuerpo { width: 100%; max-width: 25rem; margin: auto; padding: 40px 0; }
+.acceso h1 { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; color: var(--marino); text-wrap: balance; }
+.acceso-bajada { margin: 10px 0 28px; color: var(--tinta-3); }
+
+.acceso-formulario { display: flex; flex-direction: column; gap: 16px; }
+.acceso-formulario .input, .acceso-formulario .btn { min-height: 46px; }
+.acceso-ayuda { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--regla); font-size: 13.5px; color: var(--tinta-3); }
+
+/* Un clic por rol (demostración) */
+.acceso-roles { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.acceso-rol {
+  display: grid; grid-template-columns: 24px 1fr; gap: 2px 14px; align-items: center;
+  width: 100%; padding: 14px 16px; text-align: left; font: inherit; color: var(--tinta);
+  background: var(--superficie); border: 1px solid var(--regla-fuerte); border-radius: var(--radio);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.16s var(--salida);
+}
+.acceso-rol svg { grid-row: span 2; width: 24px; height: 24px; color: var(--acento); }
+.acceso-rol strong { font-family: var(--font-display); font-weight: 700; color: var(--marino); }
+.acceso-rol span { font-size: 13.5px; color: var(--tinta-3); }
+.acceso-rol:active { transform: scale(0.98); }
+.acceso-rol-principal { background: var(--marino); border-color: var(--marino); }
+.acceso-rol-principal strong { color: var(--superficie); }
+.acceso-rol-principal span { color: var(--sobre-marino-2); }
+.acceso-rol-principal svg { color: var(--verde-claro); }
+@media (hover: hover) and (pointer: fine) {
+  .acceso-rol:hover { border-color: var(--acento); background: var(--acento-suave); }
+  .acceso-rol-principal:hover { background: var(--marino-hondo); border-color: var(--marino-hondo); }
+}
+
+/* ---------- Relato ---------- */
+.acceso-relato { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 48px clamp(28px, 5vw, 72px); background: var(--papel); overflow: hidden; }
+.acceso-lema { max-width: 18ch; margin: 0; font-family: var(--font-display); font-size: clamp(30px, 3.2vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; color: var(--marino); text-wrap: balance; }
+.acceso-pasos { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; max-width: 30rem; }
+.acceso-pasos li { display: grid; grid-template-columns: 22px 1fr; gap: 0 14px; }
+.acceso-pasos svg { width: 22px; height: 22px; color: var(--acento); }
+.acceso-pasos strong { color: var(--marino); font-weight: 600; }
+.acceso-pasos span { grid-column: 2; color: var(--tinta-3); font-size: 14.5px; }
+
+/* Trazo de monitor: una cortina del color del fondo se retira una sola vez (solo transform). */
+.acceso-trazo { position: relative; overflow: hidden; }
+.acceso-trazo svg { display: block; width: 100%; height: 96px; }
+.acceso-trazo path { fill: none; stroke: var(--acento); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.acceso-trazo::after { content: ""; position: absolute; inset: 0; background: var(--papel); transform: translateX(101%); animation: acceso-barrido 1.8s linear 0.15s backwards; }
+@keyframes acceso-barrido { from { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .acceso-trazo::after { animation: none; }
+  .acceso-rol { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .acceso { display: block; }
+  .acceso-cuerpo { padding: 32px 0 24px; max-width: 30rem; }
+  .acceso h1 { font-size: 28px; }
+  .acceso-relato { padding: 36px 20px 44px; gap: 28px; }
+  .acceso-trazo { display: none; }
+}
